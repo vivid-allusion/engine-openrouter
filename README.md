@@ -1,7 +1,7 @@
-# engine-openrouter — OpenRouter Engine for studiolot
+# engine-openrouter — OpenRouter Engine for Helmer
 
 Engine wrapping the [OpenRouter](https://openrouter.ai) API via the
-OpenAI-compatible SDK behind studiolot's uniform Engine interface.
+OpenAI-compatible SDK behind Helmer's uniform Engine interface.
 Generators call this Engine instead of importing the OpenAI SDK directly.
 OpenRouter routes to 300+ LLM and vision models (Claude, ChatGPT, Gemini,
 DeepSeek, etc.) through a single API.
@@ -9,9 +9,9 @@ DeepSeek, etc.) through a single API.
 ## Quick Start
 
 ```bash
-# Clone into a studiolot project
+# Clone into a Helmer project
 git clone https://github.com/vivid-allusion/engine-openrouter.git \
-  00_APPLICATIONS/ENGINES/engine-openrouter/
+  .00_TOOLS/GENERATORS/ENGINES/engine-openrouter/
 
 # Or pip install
 pip install git+https://github.com/vivid-allusion/engine-openrouter.git
@@ -82,8 +82,7 @@ or `endpoints/Vision-Models/`.
 
 ## Contract
 
-See [ENGINE_CONTRACT.md](https://github.com/vivid-allusion/studiolot/blob/main/docs/architecture/ENGINE_CONTRACT.md)
-in the studiolot repo for the full Engine specification.
+See `docs/architecture/ENGINE_CONTRACT.md` in helmer-transceiver for the full Engine specification.
 
 ## License
 
