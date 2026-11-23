@@ -42,10 +42,9 @@ Transceiver discovers this Engine and loads it for them; they call
 
 ### Engine discovery
 
-Generators find this Engine via `engine_loader.py`:
+The Transceiver (`hhc/engines.py`, `hhc/engine_registry.py` in helmer-transceiver) finds this Engine:
 - Repo directory: `engine-openrouter` 
 - Python package: `engine_openrouter`
-- `engine_loader.py` handles the hyphen→underscore mapping
 - Discovery order: the project's `.00_TOOLS/GENERATORS/ENGINES/` first (also `~/.config/helmer-transceiver/engines`), pip-installed package as fallback
 
 ### Source File Map
