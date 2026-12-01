@@ -15,6 +15,16 @@ from .datatypes import OutputFile
 from .retry_policy import classify_error, request_with_retry
 
 
+def sampling(params):
+    """temperature/max_tokens for the request; a blank setting means the default."""
+    out = {}
+    for key, default in (("temperature", 0.7), ("max_tokens", 1024)):
+        value = params.get(key)
+        blank = value is None or (isinstance(value, str) and not value.strip())
+        out[key] = default if blank else value
+    return out
+
+
 class BatchState:
     """Thread-safe stop flag and rate-limit circuit for one parallel batch."""
 
@@ -87,8 +97,7 @@ def run_item(engine, client, item, idx, total, state) -> list[OutputFile]:
             lambda: client.chat.completions.create(
                 model=engine._profile["endpoint"],
                 messages=messages,
-                temperature=params.get("temperature", 0.7),
-                max_tokens=params.get("max_tokens", 1024),
+                **sampling(params),
             ),
             prefix,
         )

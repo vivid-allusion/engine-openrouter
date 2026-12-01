@@ -4,6 +4,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .datatypes import EngineError, InputFile, OutputFile, ProgressEvent
+from .runner import sampling
 
 
 class Engine:
@@ -75,8 +76,7 @@ class Engine:
                 completion = client.chat.completions.create(
                     model=endpoint,
                     messages=messages,
-                    temperature=params.get("temperature", 0.7),
-                    max_tokens=params.get("max_tokens", 1024),
+                    **sampling(params),
                 )
 
                 content = completion.choices[0].message.content

@@ -180,3 +180,26 @@ class TestParallelRunner:
         assert len(results) == calls
         assert all(result.status == "error" for result in results)
         assert any("Circuit breaker tripped" in str(event) for event in progress)
+
+
+class TestBlankSettings:
+    @pytest.mark.parametrize("conc", [1, 2])
+    @pytest.mark.parametrize("blank", ["", "   ", None])
+    def test_blank_gets_defaults(self, tmp_path, conc, blank):
+        profile = base_profile(
+            concurrency=conc, parameters={"temperature": blank, "max_tokens": blank}
+        )
+        _, _, client = run_engine(profile, tmp_path, ok_impl, n=2)
+        for call in client.chat.completions.create.call_args_list:
+            assert call.kwargs["temperature"] == 0.7
+            assert call.kwargs["max_tokens"] == 1024
+
+    @pytest.mark.parametrize("conc", [1, 2])
+    def test_real_values_pass_through(self, tmp_path, conc):
+        profile = base_profile(
+            concurrency=conc, parameters={"temperature": 0, "max_tokens": 2048}
+        )
+        _, _, client = run_engine(profile, tmp_path, ok_impl, n=2)
+        for call in client.chat.completions.create.call_args_list:
+            assert call.kwargs["temperature"] == 0
+            assert call.kwargs["max_tokens"] == 2048
