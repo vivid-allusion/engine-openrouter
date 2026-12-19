@@ -1,12 +1,12 @@
 ## Architecture: Engine SDK Wrapper
 
-This repo is an **Engine** in the Helmer ecosystem. It wraps the
+This repo is an **Engine** in the host app's ecosystem. It wraps the
 **OpenRouter** API and exposes a uniform interface that Generators call.
 
 ### The layers
 
 ```
-Helmer → Transceiver (helmer-transceiver) → Generator → **OpenRouter Engine** → Provider API
+Host app → Transceiver → Generator → **OpenRouter Engine** → Provider API
 ```
 
 Generators like Image Generator and Video Generator are SDK-agnostic. The
@@ -25,7 +25,7 @@ Transceiver discovers this Engine and loads it for them; they call
   API key, invalid profile, provider auth rejection.
 - **`datatypes.py`** defines InputFile, OutputFile, ProgressEvent,
   EngineError. Single source of truth per Engine.
-- **`metadata.py`** is zero-dependency (stdlib only). Helmer imports this
+- **`metadata.py`** is zero-dependency (stdlib only). The host app imports this
   (NOT engine.py) to read PROVIDER_NAME for the provider name. This avoids
   pulling in the **OpenRouter** SDK transitively.
 - **`endpoints/`** TOMLs are the canonical model catalog. One file per model,
@@ -42,7 +42,7 @@ Transceiver discovers this Engine and loads it for them; they call
 
 ### Engine discovery
 
-The Transceiver (`hhc/engines.py`, `hhc/engine_registry.py` in helmer-transceiver) finds this Engine:
+The Transceiver finds this Engine:
 - Repo directory: `engine-openrouter` 
 - Python package: `engine_openrouter`
 - Discovery order: the project's `.00_TOOLS/GENERATORS/ENGINES/` first (also `~/.config/helmer-transceiver/engines`), pip-installed package as fallback
@@ -53,7 +53,7 @@ The Transceiver (`hhc/engines.py`, `hhc/engine_registry.py` in helmer-transceive
 |------|---------|
 | `engine_openrouter/engine.py` | Engine implementation — all SDK calls live here |
 | `engine_openrouter/datatypes.py` | InputFile, OutputFile, ProgressEvent, EngineError |
-| `engine_openrouter/metadata.py` | Zero-dependency identity constants (Helmer reads this) |
+| `engine_openrouter/metadata.py` | Zero-dependency identity constants (the host app reads this) |
 | `engine_openrouter/__init__.py` | Re-exports Engine + all datatypes |
 | `engine_openrouter/endpoints/` | TOML model catalog (IMG/VID/TXT/Vision) |
 | `tests/test_engine.py` | Unit tests |
@@ -62,6 +62,6 @@ The Transceiver (`hhc/engines.py`, `hhc/engine_registry.py` in helmer-transceive
 
 ### Reference
 
-Loader-side contract: `docs/architecture/ENGINE_CONTRACT.md` in helmer-transceiver.
+Loader-side contract: the Transceiver's engine contract.
 
 Session history: see [docs/HISTORY.md](docs/HISTORY.md).

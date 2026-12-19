@@ -1,7 +1,7 @@
-# engine-openrouter — OpenRouter Engine for Helmer
+# engine-openrouter — OpenRouter Engine for the host app
 
 Engine wrapping the [OpenRouter](https://openrouter.ai) API via the
-OpenAI-compatible SDK behind Helmer's uniform Engine interface.
+OpenAI-compatible SDK behind the host app's uniform Engine interface.
 Generators call this Engine instead of importing the OpenAI SDK directly.
 OpenRouter routes to 300+ LLM and vision models (Claude, ChatGPT, Gemini,
 DeepSeek, etc.) through a single API.
@@ -9,7 +9,7 @@ DeepSeek, etc.) through a single API.
 ## Quick Start
 
 ```bash
-# Clone into a Helmer project
+# Clone into a host app project
 git clone https://github.com/vivid-allusion/engine-openrouter.git \
   .00_TOOLS/GENERATORS/ENGINES/engine-openrouter/
 
@@ -82,7 +82,7 @@ or `endpoints/Vision-Models/`.
 
 ## Contract
 
-See `docs/architecture/ENGINE_CONTRACT.md` in helmer-transceiver for the full Engine specification.
+See the Transceiver's engine contract for the full Engine specification.
 
 ## License
 
