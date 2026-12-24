@@ -25,7 +25,7 @@ from pathlib import Path
 
 profile = {
     "platform": "openrouter",
-    "endpoint": "anthropic/claude-3.5-sonnet",
+    "endpoint": "deepseek/deepseek-chat",
     "media_type": "text",
     "parameters": {"temperature": 0.7, "max_tokens": 1024},
 }
@@ -60,8 +60,8 @@ engine-openrouter/
 ├── endpoints/
 │   ├── IMG-Models/    ← .gitkeep (OpenRouter is text/vision only)
 │   ├── VID-Models/    ← .gitkeep (OpenRouter is text/vision only)
-│   ├── TXT-Models/    ← 10 LLM models (claude, deepseek, gemini, gpt, kimi)
-│   └── Vision-Models/ ← 3 vision models (kimi)
+│   ├── TXT-Models/    ← 6 LLM models (deepseek, gemini, gpt, kimi)
+│   └── Vision-Models/ ← 2 vision models (kimi)
 └── tests/
     └── test_engine.py ← 23 unit tests
 ```
@@ -69,13 +69,11 @@ engine-openrouter/
 ## Supported Models
 
 ### TXT-Models (LLM)
-- anthropic/claude-3.5-sonnet, deepseek/deepseek-v3, google/gemini-2.0-flash,
-  google/gemini-2.5-flash, google/gemini-3.1-flash, google/gemini-3.1-pro,
-  openai/gpt-4o, moonshotai/kimi-k2.5, moonshotai/kimi-k2.6,
-  moonshotai/kimi-k2-thinking
+- deepseek/deepseek-v3, google/gemini-3.1-flash, google/gemini-3.1-pro,
+  openai/gpt-4o, moonshotai/kimi-k2.5, moonshotai/kimi-k2.6
 
 ### Vision-Models
-- moonshotai/kimi-k2.5, moonshotai/kimi-k2.6, moonshotai/kimi-k2-thinking
+- moonshotai/kimi-k2.5, moonshotai/kimi-k2.6
 
 More models can be added by dropping TOML files into `endpoints/TXT-Models/`
 or `endpoints/Vision-Models/`.
