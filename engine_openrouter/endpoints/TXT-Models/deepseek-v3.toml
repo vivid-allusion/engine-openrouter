@@ -7,9 +7,11 @@ description = "DeepSeek V3 chat model. Cost-effective for various text tasks."
 
 [pricing]
 type = "real_time"
-input = 0.27
-output = 1.10
+input = 0.2574
+output = 1.0287
 currency = "USD per 1M tokens"
+price_source = "openrouter.ai public Models list"
+price_read_on = "2026-12-24"
 
 [params.temperature]
 label = "Temperature"

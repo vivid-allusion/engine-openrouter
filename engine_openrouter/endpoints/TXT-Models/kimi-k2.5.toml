@@ -3,13 +3,15 @@ label = "Kimi K2.5"
 category = "TXT"
 platform = "openrouter"
 endpoint = "moonshotai/kimi-k2.5"
-description = "Moonshot AI's Kimi K2.5. Free during research preview."
+description = "Moonshot AI's Kimi K2.5."
 
 [pricing]
 type = "real_time"
-input = 0.00
-output = 0.00
-currency = "USD per 1M tokens (free preview)"
+input = 0.60
+output = 3.00
+currency = "USD per 1M tokens"
+price_source = "openrouter.ai public Models list"
+price_read_on = "2026-12-24"
 
 [params.temperature]
 label = "Temperature"

@@ -3,13 +3,15 @@ label = "Kimi K2.5 (No Vision)"
 category = "VISION"
 platform = "openrouter"
 endpoint = "moonshotai/kimi-k2.5"
-description = "Moonshot AI's Kimi K2.5. Vision capabilities NOT available. Free during research preview."
+description = "Moonshot AI's Kimi K2.5. Vision capabilities NOT available."
 
 [pricing]
 type = "real_time"
-input = 0.00
-output = 0.00
-currency = "USD per 1M tokens (free preview)"
+input = 0.60
+output = 3.00
+currency = "USD per 1M tokens"
+price_source = "openrouter.ai public Models list"
+price_read_on = "2026-12-24"
 
 [general]
 batch_mode = false
