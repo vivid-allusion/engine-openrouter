@@ -60,7 +60,7 @@ engine-openrouter/
 ├── endpoints/
 │   ├── IMG-Models/    ← .gitkeep (OpenRouter is text/vision only)
 │   ├── VID-Models/    ← .gitkeep (OpenRouter is text/vision only)
-│   ├── TXT-Models/    ← 6 LLM models (deepseek, gemini, gpt, kimi)
+│   ├── TXT-Models/    ← 5 LLM models (deepseek, gemini, gpt, kimi)
 │   └── Vision-Models/ ← 2 vision models (kimi)
 └── tests/
     └── test_engine.py ← 23 unit tests
@@ -69,7 +69,7 @@ engine-openrouter/
 ## Supported Models
 
 ### TXT-Models (LLM)
-- deepseek/deepseek-v3, google/gemini-3.1-flash, google/gemini-3.1-pro,
+- deepseek/deepseek-v3, google/gemini-3.1-pro,
   openai/gpt-4o, moonshotai/kimi-k2.5, moonshotai/kimi-k2.6
 
 ### Vision-Models
