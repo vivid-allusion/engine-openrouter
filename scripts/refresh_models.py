@@ -1,7 +1,7 @@
 """Write the model TOMLs from OpenRouter's lists: image models and standby profiles, chat (TXT) and vision models.
 
     python scripts/refresh_models.py                # asks OpenRouter (/images/models and /models)
-    python scripts/refresh_models.py --list FILE    # reads FILE (the JSON of GET /api/v1/models); writes only TXT and Vision
+    python scripts/refresh_models.py --list FILE    # reads FILE (the JSON of GET /api/v1/models or /images/models); writes only what it holds
 """
 
 from __future__ import annotations
@@ -113,20 +113,7 @@ def write_chat(text: str) -> None:
     print(f"{len(models)} TXT and {sum(p.parent == VISION for p in files)} Vision models written")
 
 
-def fetch(url: str) -> str:
-    with urllib.request.urlopen(url) as r:
-        return r.read().decode("utf-8")
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--list", type=Path, metavar="FILE", help="JSON file of the model list")
-    path = parser.parse_args().list
-    if path:
-        write_chat(path.read_text(encoding="utf-8"))
-        return
-    write_chat(fetch(MODELS_URL))
-    text = fetch(URL)
+def write_images(text: str) -> None:
     # Everything is rendered before anything is removed, so a failed run leaves the list as it was.
     files = {m["id"].split("/")[-1]: render(m) for m in json.loads(text)["data"]}
     if not files:
@@ -137,6 +124,25 @@ def main() -> None:
         (TOMLS / f"{short}.toml").write_text(toml, encoding="utf-8", newline="\n")
         (STANDBY / f"{short}.yaml").write_text(profile, encoding="utf-8", newline="\n")
     print(f"{len(files)} IMG models written")
+
+
+
+def fetch(url: str) -> str:
+    with urllib.request.urlopen(url) as r:
+        return r.read().decode("utf-8")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--list", type=Path, metavar="FILE", help="JSON file of the model list: chat models (TXT, Vision) or image models (IMG)")
+    path = parser.parse_args().list
+    if path:
+        text = path.read_text(encoding="utf-8")
+        data = json.loads(text)["data"]
+        (write_chat if data and "endpoints" in data[0] else write_images)(text)
+        return
+    write_chat(fetch(MODELS_URL))
+    write_images(fetch(URL))
 
 
 if __name__ == "__main__":
