@@ -1,0 +1,6 @@
+id = "remove-background"
+label = "Recraft: Remove Background"
+category = "IMG"
+platform = "openrouter"
+endpoint = "recraft/remove-background"
+description = "Recraft Remove Background is Recraft's image tool that removes the background from a photo or illustration and returns the subject on a transparent background. It takes one input image (PNG,..."

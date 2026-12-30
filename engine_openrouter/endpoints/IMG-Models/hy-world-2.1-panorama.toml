@@ -1,0 +1,6 @@
+id = "hy-world-2.1-panorama"
+label = "Tencent: HY-World 2.1 Panorama"
+category = "IMG"
+platform = "openrouter"
+endpoint = "tencent/hy-world-2.1-panorama"
+description = "HY-World 2.1 Panorama is a 360-degree panorama generation model from Tencent, part of the Hunyuan World family. It turns a single text prompt into one high-resolution equirectangular panorama suitable for..."

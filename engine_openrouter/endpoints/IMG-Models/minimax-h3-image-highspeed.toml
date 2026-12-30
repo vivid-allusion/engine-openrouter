@@ -1,0 +1,54 @@
+id = "minimax-h3-image-highspeed"
+label = "MiniMax: MiniMax H3 Image Highspeed"
+category = "IMG"
+platform = "openrouter"
+endpoint = "minimax/minimax-h3-image-highspeed"
+description = "MiniMax H3 Image Highspeed is the faster version of MiniMax's H3 Image model. It takes the same inputs and limits as MiniMax H3 Image: it creates images from text prompts..."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "1:2", label = "1:2" },
+  { value = "1:3", label = "1:3" },
+  { value = "2:1", label = "2:1" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:1", label = "3:1" },
+  { value = "2.35:1", label = "2.35:1" },
+  { value = "3:2", label = "3:2" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:3", label = "4:3" },
+  { value = "4:5", label = "4:5" },
+  { value = "5:2", label = "5:2" },
+  { value = "5:4", label = "5:4" },
+  { value = "5:7", label = "5:7" },
+  { value = "7:5", label = "7:5" },
+  { value = "9:16", label = "9:16" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:19.5", label = "9:19.5" },
+  { value = "19.5:9", label = "19.5:9" },
+  { value = "9:20", label = "9:20" },
+  { value = "20:9", label = "20:9" },
+  { value = "9:21", label = "9:21" },
+  { value = "21:9", label = "21:9" },
+  { value = "auto", label = "auto" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+]
+
+[params.output_format]
+label = "Output format"
+type = "select"
+options = [
+  { value = "jpeg", label = "jpeg" },
+  { value = "png", label = "png" },
+  { value = "webp", label = "webp" },
+]

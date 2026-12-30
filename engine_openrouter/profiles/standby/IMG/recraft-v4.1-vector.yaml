@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "recraft/recraft-v4.1-vector"
+description: "Recraft: Recraft V4.1 Vector"
+parameters: {}
+max_references: 1
+prompt_prefix: ""
+prompt_suffix: ""

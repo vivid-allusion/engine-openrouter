@@ -58,7 +58,7 @@ engine-openrouter/
 ├── pyproject.toml     ← pip install definition
 ├── requirements.txt   ← openai>=1.0
 ├── endpoints/
-│   ├── IMG-Models/    ← .gitkeep (OpenRouter is text/vision only)
+│   ├── IMG-Models/    ← 67 image models (written by scripts/refresh_models.py)
 │   ├── VID-Models/    ← .gitkeep (OpenRouter is text/vision only)
 │   ├── TXT-Models/    ← 5 LLM models (deepseek, gemini, gpt, kimi)
 │   └── Vision-Models/ ← 2 vision models (kimi)

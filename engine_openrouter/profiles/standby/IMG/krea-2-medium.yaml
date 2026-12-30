@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "krea/krea-2-medium"
+description: "Krea: Krea 2 Medium"
+parameters: {}
+max_references: 1
+prompt_prefix: ""
+prompt_suffix: ""

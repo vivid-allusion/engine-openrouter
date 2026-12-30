@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "black-forest-labs/flux.2-pro"
+description: "Black Forest Labs: FLUX.2 Pro"
+parameters: {}
+max_references: 8
+prompt_prefix: ""
+prompt_suffix: ""

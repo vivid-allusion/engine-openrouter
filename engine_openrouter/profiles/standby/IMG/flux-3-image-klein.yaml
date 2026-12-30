@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "black-forest-labs/flux-3-image-klein"
+description: "Black Forest Labs: FLUX 3 Image Klein"
+parameters: {}
+max_references: 10
+prompt_prefix: ""
+prompt_suffix: ""

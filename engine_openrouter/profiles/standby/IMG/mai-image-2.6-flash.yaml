@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "microsoft/mai-image-2.6-flash"
+description: "Microsoft AI: MAI-Image-2.6 Flash"
+parameters: {}
+max_references: 5
+prompt_prefix: ""
+prompt_suffix: ""

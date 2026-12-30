@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "google/gemini-nano-banana-3"
+description: "Google: Nano Banana 3"
+parameters: {}
+max_references: 14
+prompt_prefix: ""
+prompt_suffix: ""

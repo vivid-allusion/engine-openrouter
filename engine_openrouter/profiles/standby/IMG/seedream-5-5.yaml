@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "bytedance-seed/seedream-5-5"
+description: "ByteDance Seed: Seedream 5.5"
+parameters: {}
+max_references: 10
+prompt_prefix: ""
+prompt_suffix: ""

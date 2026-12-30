@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "meta/muse-image-2"
+description: "Meta: Muse Image 2"
+parameters: {}
+max_references: 10
+prompt_prefix: ""
+prompt_suffix: ""

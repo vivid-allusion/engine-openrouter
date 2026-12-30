@@ -1,0 +1,45 @@
+id = "grok-imagine-image-2.0"
+label = "xAI: Grok Imagine Image 2.0"
+category = "IMG"
+platform = "openrouter"
+endpoint = "x-ai/grok-imagine-image-2.0"
+description = "Grok Imagine Image 2.0 is an image generation and editing model from xAI. It is suited for creating images from text prompts and editing images from references, with low and..."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:3", label = "4:3" },
+  { value = "9:16", label = "9:16" },
+  { value = "16:9", label = "16:9" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "9:19.5", label = "9:19.5" },
+  { value = "19.5:9", label = "19.5:9" },
+  { value = "9:20", label = "9:20" },
+  { value = "20:9", label = "20:9" },
+  { value = "1:2", label = "1:2" },
+  { value = "2:1", label = "2:1" },
+  { value = "auto", label = "auto" },
+  { value = "21:9", label = "21:9" },
+  { value = "5:2", label = "5:2" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+]
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "auto", label = "auto" },
+]

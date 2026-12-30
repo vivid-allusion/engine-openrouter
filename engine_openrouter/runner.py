@@ -90,6 +90,19 @@ def run_item(engine, client, item, idx, total, state) -> list[OutputFile]:
             )
         ]
     try:
+        if media_type == "image":
+            dest = request_with_retry(
+                engine, lambda: engine._make_image(client, prompt, item, idx), prefix
+            )
+            state.note_success()
+            return [
+                OutputFile(
+                    source_path=item.path,
+                    path=dest,
+                    status="ok",
+                    media_type=media_type,
+                )
+            ]
         messages = engine._build_messages(prompt, item, media_type)
         params = dict(engine._profile.get("parameters", {}))
         completion = request_with_retry(

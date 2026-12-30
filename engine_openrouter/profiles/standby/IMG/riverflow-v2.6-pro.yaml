@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "sourceful/riverflow-v2.6-pro"
+description: "Sourceful: Riverflow V2.6 Pro"
+parameters: {}
+max_references: 10
+prompt_prefix: ""
+prompt_suffix: ""

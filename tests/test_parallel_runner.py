@@ -25,7 +25,7 @@ def inputs_stub(n=3):
 
 
 def base_profile(**extra):
-    return {"endpoint": "test/model", "media_type": "image", **extra}
+    return {"endpoint": "test/model", "media_type": "text", **extra}
 
 
 def run_engine(profile, out_dir, impl, progress=None, n=3, frozen=True):

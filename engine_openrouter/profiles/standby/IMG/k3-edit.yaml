@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "krea/k3-edit"
+description: "Krea: K3 Edit"
+parameters: {}
+max_references: 8
+prompt_prefix: ""
+prompt_suffix: ""

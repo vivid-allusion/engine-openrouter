@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "openai/gpt-5.4-image-2"
+description: "OpenAI: GPT-5.4 Image 2"
+parameters: {}
+max_references: 16
+prompt_prefix: ""
+prompt_suffix: ""

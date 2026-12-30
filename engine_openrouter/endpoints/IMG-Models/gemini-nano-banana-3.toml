@@ -1,0 +1,45 @@
+id = "gemini-nano-banana-3"
+label = "Google: Nano Banana 3"
+category = "IMG"
+platform = "openrouter"
+endpoint = "google/gemini-nano-banana-3"
+description = "Nano Banana 3 (Gemini Nano Banana 3) is Google's image generation and editing model, succeeding Nano Banana 2.1. It accepts text and image inputs and returns images with optional text...."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "1:4", label = "1:4" },
+  { value = "1:8", label = "1:8" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:1", label = "4:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "4:5", label = "4:5" },
+  { value = "5:4", label = "5:4" },
+  { value = "8:1", label = "8:1" },
+  { value = "9:16", label = "9:16" },
+  { value = "16:9", label = "16:9" },
+  { value = "21:9", label = "21:9" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+  { value = "8K", label = "8K" },
+]
+
+[params.background]
+label = "Background"
+type = "select"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "transparent", label = "transparent" },
+  { value = "opaque", label = "opaque" },
+]

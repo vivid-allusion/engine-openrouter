@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "recraft/recraft-v4.1-flash"
+description: "Recraft: Recraft V4.1 Flash"
+parameters: {}
+max_references: 0
+prompt_prefix: ""
+prompt_suffix: ""

@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "minimax/minimax-h3-image"
+description: "MiniMax: MiniMax H3 Image"
+parameters: {}
+max_references: 16
+prompt_prefix: ""
+prompt_suffix: ""

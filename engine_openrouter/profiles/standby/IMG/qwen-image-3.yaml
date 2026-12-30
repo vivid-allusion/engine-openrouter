@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "qwen/qwen-image-3"
+description: "Qwen: Qwen Image 3"
+parameters: {}
+max_references: 3
+prompt_prefix: ""
+prompt_suffix: ""

@@ -1,5 +1,7 @@
+import base64
 import json
 import os
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 
@@ -36,13 +38,13 @@ class Engine:
 
         if self._concurrency > 1:
             client = OpenAI(
-                base_url="https://openrouter.ai/api/v1",
+                base_url=self._base_url(),
                 api_key=self._resolve_api_key(),
                 max_retries=0,
             )
         else:
             client = OpenAI(
-                base_url="https://openrouter.ai/api/v1",
+                base_url=self._base_url(),
                 api_key=self._resolve_api_key(),
             )
         endpoint = self._profile["endpoint"]
@@ -72,6 +74,17 @@ class Engine:
                 continue
 
             try:
+                if media_type == "image":
+                    dest = self._make_image(client, prompt, item, idx)
+                    results.append(
+                        OutputFile(
+                            source_path=item.path,
+                            path=dest,
+                            status="ok",
+                            media_type=media_type,
+                        )
+                    )
+                    continue
                 messages = self._build_messages(prompt, item, media_type)
                 completion = client.chat.completions.create(
                     model=endpoint,
@@ -137,6 +150,36 @@ class Engine:
         if self._api_key:
             return self._api_key
         return os.environ.get(self.API_KEY_ENV_VAR, "")
+
+    def _base_url(self) -> str:
+        return os.environ.get("OPENROUTER_BASE_URL") or "https://openrouter.ai/api/v1"
+
+    def _make_image(self, client, prompt: str, item: InputFile, idx: int) -> Path:
+        params = {
+            k: v
+            for k, v in self._profile.get("parameters", {}).items()
+            if v is not None and v != ""
+        }
+        # Each model takes only so many reference pictures; the profile carries its limit.
+        urls = item.reference_urls[: self._profile.get("max_references", 0)]
+        body = {"model": self._profile["endpoint"], "prompt": prompt, **params}
+        if urls:
+            body["input_references"] = [
+                {"type": "image_url", "image_url": {"url": u}} for u in urls
+            ]
+        reply = client.post("/images", body=body, cast_to=object)
+        picture = reply["data"][0]
+        if picture.get("url"):
+            with urllib.request.urlopen(picture["url"]) as r:
+                data = r.read()
+        elif picture.get("b64_json"):
+            data = base64.b64decode(picture["b64_json"])
+        else:
+            raise ValueError("No image returned from OpenRouter")
+        ext = params.get("output_format", "png")
+        dest = self._output_dir / f"{self._now_string()}-{item.path.stem}-{idx}.{ext}"
+        dest.write_bytes(data)
+        return dest
 
     def _now_string(self) -> str:
         return datetime.now().strftime("%y%m%d_%H%M%S")

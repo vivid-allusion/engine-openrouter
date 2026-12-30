@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "qwen/qwen-image-2.1-turbo"
+description: "Qwen: Qwen Image 2.1 Turbo"
+parameters: {}
+max_references: 10
+prompt_prefix: ""
+prompt_suffix: ""

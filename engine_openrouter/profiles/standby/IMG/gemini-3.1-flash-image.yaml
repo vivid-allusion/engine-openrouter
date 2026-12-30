@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "google/gemini-3.1-flash-image"
+description: "Google: Nano Banana 2 (Gemini 3.1 Flash Image)"
+parameters: {}
+max_references: 14
+prompt_prefix: ""
+prompt_suffix: ""

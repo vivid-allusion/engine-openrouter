@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "tencent/hy-image-v3.5-preview"
+description: "Tencent: Hy Image 3.5 Preview"
+parameters: {}
+max_references: 20
+prompt_prefix: ""
+prompt_suffix: ""

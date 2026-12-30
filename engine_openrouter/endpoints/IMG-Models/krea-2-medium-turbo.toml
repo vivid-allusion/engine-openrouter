@@ -1,0 +1,32 @@
+id = "krea-2-medium-turbo"
+label = "Krea: Krea 2 Medium Turbo"
+category = "IMG"
+platform = "openrouter"
+endpoint = "krea/krea-2-medium-turbo"
+description = "Krea 2 Medium Turbo is a distilled, speed-focused variant of Krea 2 Medium from Krea. It is designed for rapid iteration and graphic design exploration where fast generation is the..."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "16:9", label = "16:9" },
+  { value = "2.35:1", label = "2.35:1" },
+  { value = "4:5", label = "4:5" },
+  { value = "3:4", label = "3:4" },
+  { value = "2:3", label = "2:3" },
+  { value = "9:16", label = "9:16" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "1K", label = "1K" },
+]
+
+[params.seed]
+label = "Seed"
+type = "integer"

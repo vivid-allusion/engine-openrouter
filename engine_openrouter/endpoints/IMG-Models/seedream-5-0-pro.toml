@@ -1,0 +1,60 @@
+id = "seedream-5-0-pro"
+label = "ByteDance Seed: Seedream 5.0 Pro"
+category = "IMG"
+platform = "openrouter"
+endpoint = "bytedance-seed/seedream-5-0-pro"
+description = "Seedream 5.0 Pro is an image generation and editing model from ByteDance Seed. It is suited for commercial visual-production workflows that require precise editing control, lifelike scenes, and natural rendering."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "1:2", label = "1:2" },
+  { value = "2:1", label = "2:1" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:3", label = "4:3" },
+  { value = "4:5", label = "4:5" },
+  { value = "5:4", label = "5:4" },
+  { value = "9:16", label = "9:16" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:19.5", label = "9:19.5" },
+  { value = "19.5:9", label = "19.5:9" },
+  { value = "9:20", label = "9:20" },
+  { value = "20:9", label = "20:9" },
+  { value = "9:21", label = "9:21" },
+  { value = "21:9", label = "21:9" },
+  { value = "auto", label = "auto" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "1.5K", label = "1.5K" },
+  { value = "2K", label = "2K" },
+]
+
+[params.background]
+label = "Background"
+type = "select"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "transparent", label = "transparent" },
+  { value = "opaque", label = "opaque" },
+]
+
+[params.output_format]
+label = "Output format"
+type = "select"
+options = [
+  { value = "png", label = "png" },
+  { value = "jpeg", label = "jpeg" },
+]
+
+[params.seed]
+label = "Seed"
+type = "integer"

@@ -1,0 +1,48 @@
+id = "muse-image"
+label = "Meta: Muse Image"
+category = "IMG"
+platform = "openrouter"
+endpoint = "meta/muse-image"
+description = "Muse Image is an agentic image generation model from Meta that generates and edits images from text and reference images. Unlike single-pass image models, it reasons before it renders, breaking..."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "1:2", label = "1:2" },
+  { value = "1:3", label = "1:3" },
+  { value = "1:4", label = "1:4" },
+  { value = "1:8", label = "1:8" },
+  { value = "2:1", label = "2:1" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:1", label = "3:1" },
+  { value = "2.35:1", label = "2.35:1" },
+  { value = "3:2", label = "3:2" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:1", label = "4:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "4:5", label = "4:5" },
+  { value = "5:2", label = "5:2" },
+  { value = "5:4", label = "5:4" },
+  { value = "5:7", label = "5:7" },
+  { value = "7:5", label = "7:5" },
+  { value = "8:1", label = "8:1" },
+  { value = "9:16", label = "9:16" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:19.5", label = "9:19.5" },
+  { value = "19.5:9", label = "19.5:9" },
+  { value = "9:20", label = "9:20" },
+  { value = "20:9", label = "20:9" },
+  { value = "9:21", label = "9:21" },
+  { value = "21:9", label = "21:9" },
+]
+
+[params.output_format]
+label = "Output format"
+type = "select"
+options = [
+  { value = "png", label = "png" },
+  { value = "jpeg", label = "jpeg" },
+  { value = "webp", label = "webp" },
+]

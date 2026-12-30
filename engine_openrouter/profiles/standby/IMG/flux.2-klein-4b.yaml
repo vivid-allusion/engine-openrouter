@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "black-forest-labs/flux.2-klein-4b"
+description: "Black Forest Labs: FLUX.2 Klein 4B"
+parameters: {}
+max_references: 4
+prompt_prefix: ""
+prompt_suffix: ""

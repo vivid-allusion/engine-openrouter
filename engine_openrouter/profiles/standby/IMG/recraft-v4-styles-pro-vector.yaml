@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "recraft/recraft-v4-styles-pro-vector"
+description: "Recraft: Recraft V4 Styles Pro Vector"
+parameters: {}
+max_references: 10
+prompt_prefix: ""
+prompt_suffix: ""

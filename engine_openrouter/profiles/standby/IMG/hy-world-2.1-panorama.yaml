@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: image
+endpoint: "tencent/hy-world-2.1-panorama"
+description: "Tencent: HY-World 2.1 Panorama"
+parameters: {}
+max_references: 0
+prompt_prefix: ""
+prompt_suffix: ""
