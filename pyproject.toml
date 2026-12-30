@@ -22,4 +22,4 @@ build-backend = "setuptools.build_meta"
 packages = ["engine_openrouter"]
 
 [tool.setuptools.package-data]
-engine_openrouter = ["endpoints/**/*.toml", "endpoints/**/*.gitkeep"]
+engine_openrouter = ["endpoints/**/*.toml", "endpoints/**/*.gitkeep", "profiles/**/*.yaml"]
