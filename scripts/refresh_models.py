@@ -139,7 +139,7 @@ def main() -> None:
     if path:
         text = path.read_text(encoding="utf-8")
         data = json.loads(text)["data"]
-        (write_chat if data and "endpoints" in data[0] else write_images)(text)
+        (write_chat if any(is_chat(m) for m in data) else write_images)(text)
         return
     write_chat(fetch(MODELS_URL))
     write_images(fetch(URL))
