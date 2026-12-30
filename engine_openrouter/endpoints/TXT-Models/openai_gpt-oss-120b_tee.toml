@@ -1,0 +1,36 @@
+id = "openai_gpt-oss-120b_tee"
+label = "OpenAI: gpt-oss-120b (TEE)"
+category = "TXT"
+platform = "openrouter"
+endpoint = "openai/gpt-oss-120b:tee"
+description = "gpt-oss-120b is an open-weight, 117B-parameter Mixture-of-Experts (MoE) language model from OpenAI designed for high-reasoning, agentic, and general-purpose production use cases. It activates 5.1B parameters per forward pass and is optimized..."
+
+[pricing]
+type = "real_time"
+input = 0.12
+output = 0.5
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 65536
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+]

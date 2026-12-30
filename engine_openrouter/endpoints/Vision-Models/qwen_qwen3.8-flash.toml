@@ -1,0 +1,31 @@
+id = "qwen_qwen3.8-flash"
+label = "Qwen: Qwen3.8 Flash"
+category = "VISION"
+platform = "openrouter"
+endpoint = "qwen/qwen3.8-flash"
+description = "Qwen3.8 Flash is a multimodal reasoning model from Alibaba. It is suited for coding assistance, agentic workflows, visual understanding, document and codebase analysis, desktop interaction, chart analysis, and long-video analysis."
+
+[pricing]
+type = "real_time"
+input = 0.15
+output = 0.47
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 131072

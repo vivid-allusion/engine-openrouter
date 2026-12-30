@@ -1,0 +1,40 @@
+id = "upstage_solar-mini-4-5"
+label = "Upstage: Solar Mini 4.5"
+category = "TXT"
+platform = "openrouter"
+endpoint = "upstage/solar-mini-4-5"
+description = "Solar Mini 4.5 is Upstage's compact language model, built on a proprietary mixture-of-experts architecture with 34B total and 3B active parameters and a 524K context window. It is a step..."
+
+[pricing]
+type = "real_time"
+input = 0.03
+output = 0.12
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 131072
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+  { value = "minimal", label = "minimal" },
+  { value = "none", label = "none" },
+]

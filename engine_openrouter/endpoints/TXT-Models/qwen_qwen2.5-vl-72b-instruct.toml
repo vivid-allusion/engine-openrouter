@@ -1,0 +1,27 @@
+id = "qwen_qwen2.5-vl-72b-instruct"
+label = "Qwen: Qwen2.5 VL 72B Instruct"
+category = "TXT"
+platform = "openrouter"
+endpoint = "qwen/qwen2.5-vl-72b-instruct"
+description = "Qwen2.5-VL is proficient in recognizing common objects such as flowers, birds, fish, and insects. It is also highly capable of analyzing texts, charts, icons, graphics, and layouts within images."
+
+[pricing]
+type = "real_time"
+input = 0.8
+output = 1.0
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 115200

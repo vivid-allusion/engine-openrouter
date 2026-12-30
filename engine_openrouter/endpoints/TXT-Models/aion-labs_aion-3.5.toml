@@ -1,0 +1,36 @@
+id = "aion-labs_aion-3.5"
+label = "AionLabs: Aion 3.5"
+category = "TXT"
+platform = "openrouter"
+endpoint = "aion-labs/aion-3.5"
+description = "Aion 3.5 is a multi-model roleplaying and storytelling system from AionLabs, built on the GLM family of models. It uses a collaborative generation process in which multiple specialized models each..."
+
+[pricing]
+type = "real_time"
+input = 3.0
+output = 6.0
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 32768
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "high", label = "high" },
+  { value = "low", label = "low" },
+]

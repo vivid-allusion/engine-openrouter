@@ -1,0 +1,31 @@
+id = "cohere_command-a-plus"
+label = "Cohere: Command A+"
+category = "VISION"
+platform = "openrouter"
+endpoint = "cohere/command-a-plus"
+description = "Command A+ is Cohere's flagship model for enterprise agentic workflows. It accepts text and image inputs with a 192K context window, supports native tool calling with strict tool schemas, structured..."
+
+[pricing]
+type = "real_time"
+input = 0.3
+output = 1.5
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 64000

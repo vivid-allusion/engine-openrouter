@@ -1,0 +1,31 @@
+id = "meta-llama_llama-4-scout"
+label = "Meta: Llama 4 Scout"
+category = "VISION"
+platform = "openrouter"
+endpoint = "meta-llama/llama-4-scout"
+description = "Llama 4 Scout 17B Instruct (16E) is a mixture-of-experts (MoE) language model developed by Meta, activating 17 billion parameters out of a total of 109B. It supports native multimodal input..."
+
+[pricing]
+type = "real_time"
+input = 0.1
+output = 0.3
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 16384

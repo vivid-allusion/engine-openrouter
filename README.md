@@ -60,8 +60,8 @@ engine-openrouter/
 ├── endpoints/
 │   ├── IMG-Models/    ← 67 image models (written by scripts/refresh_models.py)
 │   ├── VID-Models/    ← .gitkeep (OpenRouter is text/vision only)
-│   ├── TXT-Models/    ← 5 LLM models (deepseek, gemini, gpt, kimi)
-│   └── Vision-Models/ ← 2 vision models (kimi)
+│   ├── TXT-Models/    ← 369 chat models (written by scripts/refresh_models.py)
+│   └── Vision-Models/ ← 247 vision models (written by scripts/refresh_models.py)
 └── tests/
     └── test_engine.py ← 23 unit tests
 ```
@@ -69,11 +69,10 @@ engine-openrouter/
 ## Supported Models
 
 ### TXT-Models (LLM)
-- deepseek/deepseek-v3, google/gemini-3.1-pro,
-  openai/gpt-4o, moonshotai/kimi-k2.5, moonshotai/kimi-k2.6
+- every chat model on OpenRouter's list of 30 Dec 2026, one file each
 
 ### Vision-Models
-- moonshotai/kimi-k2.5, moonshotai/kimi-k2.6
+- those of them that read pictures
 
 More models can be added by dropping TOML files into `endpoints/TXT-Models/`
 or `endpoints/Vision-Models/`.

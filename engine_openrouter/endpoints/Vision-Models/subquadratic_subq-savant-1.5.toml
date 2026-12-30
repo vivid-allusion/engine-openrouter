@@ -1,0 +1,35 @@
+id = "subquadratic_subq-savant-1.5"
+label = "Subquadratic: SubQ Savant 1.5"
+category = "VISION"
+platform = "openrouter"
+endpoint = "subquadratic/subq-savant-1.5"
+description = "SubQ Savant 1.5 is a long-context reasoning model from Subquadratic. It can trace dependencies across a codebase, answer questions about large document collections, and call tools over multiple steps to..."
+
+[pricing]
+type = "real_time"
+input = 0.05
+output = 0.25
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 32768
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+  { value = "minimal", label = "minimal" },
+]

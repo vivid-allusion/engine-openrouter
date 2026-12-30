@@ -1,0 +1,31 @@
+id = "gpt-4o"
+label = "OpenAI: GPT-4o"
+category = "VISION"
+platform = "openrouter"
+endpoint = "openai/gpt-4o"
+description = "GPT-4o (\"o\" for \"omni\") is OpenAI's latest AI model, supporting both text and image inputs with text outputs. It maintains the intelligence level of [GPT-4 Turbo](/models/openai/gpt-4-turbo) while being twice as..."
+
+[pricing]
+type = "real_time"
+input = 2.5
+output = 10.0
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 16384

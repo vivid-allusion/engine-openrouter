@@ -1,0 +1,27 @@
+id = "nvidia_nemotron-3.5-lightning"
+label = "NVIDIA: Nemotron 3.5 Lightning"
+category = "TXT"
+platform = "openrouter"
+endpoint = "nvidia/nemotron-3.5-lightning"
+description = "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that..."
+
+[pricing]
+type = "real_time"
+input = 0.05
+output = 0.16
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 235929

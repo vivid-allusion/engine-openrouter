@@ -1,0 +1,40 @@
+id = "x-ai_grok-4.5"
+label = "SpaceXSI: Grok 4.5"
+category = "VISION"
+platform = "openrouter"
+endpoint = "x-ai/grok-4.5"
+description = "Grok 4.5 is a model from SpaceXSI with frontier performance on coding, knowledge work, and STEM."
+
+[pricing]
+type = "real_time"
+input = 2.0
+output = 6.0
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 450000
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+]

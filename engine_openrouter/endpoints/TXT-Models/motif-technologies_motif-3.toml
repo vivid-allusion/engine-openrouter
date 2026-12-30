@@ -1,0 +1,27 @@
+id = "motif-technologies_motif-3"
+label = "Motif Technologies: Motif 3"
+category = "TXT"
+platform = "openrouter"
+endpoint = "motif-technologies/motif-3"
+description = "Motif 3 is a Mixture-of-Experts language model from Motif Technologies, with 314B total and 13.2B active parameters. It is a general-purpose multilingual model for English and Korean, particularly strong at..."
+
+[pricing]
+type = "real_time"
+input = 0.3
+output = 1.2
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 235929

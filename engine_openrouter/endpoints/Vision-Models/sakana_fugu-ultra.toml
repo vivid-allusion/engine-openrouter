@@ -1,0 +1,25 @@
+id = "sakana_fugu-ultra"
+label = "Sakana: Fugu Ultra"
+category = "VISION"
+platform = "openrouter"
+endpoint = "sakana/fugu-ultra"
+description = "Fugu Ultra is the higher-performance model in Sakana AI's Fugu family. Rather than a single monolithic model, Fugu is a learned multi-agent orchestration system: a language model trained to route..."
+
+[pricing]
+type = "real_time"
+input = 5.0
+output = 30.0
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+]

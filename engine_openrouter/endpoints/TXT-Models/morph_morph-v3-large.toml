@@ -1,0 +1,27 @@
+id = "morph_morph-v3-large"
+label = "Morph: Morph V3 Large"
+category = "TXT"
+platform = "openrouter"
+endpoint = "morph/morph-v3-large"
+description = "Morph's high-accuracy apply model for complex code edits. ~4,500 tokens/sec with 98% accuracy for precise code transformations. The model requires the prompt to be in the following format: <instruction>{instruction}</instruction> <code>{initial_code}</code>..."
+
+[pricing]
+type = "real_time"
+input = 0.9
+output = 1.9
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 131072

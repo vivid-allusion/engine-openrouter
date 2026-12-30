@@ -1,0 +1,27 @@
+id = "gryphe_mythomax-l2-13b"
+label = "MythoMax 13B"
+category = "TXT"
+platform = "openrouter"
+endpoint = "gryphe/mythomax-l2-13b"
+description = "One of the highest performing and most popular fine-tunes of Llama 2 13B, with rich descriptions and roleplay. #merge"
+
+[pricing]
+type = "real_time"
+input = 0.08
+output = 0.11
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 3686
+min = 1
+max = 3686

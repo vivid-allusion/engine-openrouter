@@ -1,0 +1,31 @@
+id = "google_gemma-4-26b-a4b-it_tee"
+label = "Google: Gemma 4 26B A4B  (TEE)"
+category = "VISION"
+platform = "openrouter"
+endpoint = "google/gemma-4-26b-a4b-it:tee"
+description = "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B activate per token during inference — delivering near-31B quality at..."
+
+[pricing]
+type = "real_time"
+input = 0.032
+output = 0.117
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 235929

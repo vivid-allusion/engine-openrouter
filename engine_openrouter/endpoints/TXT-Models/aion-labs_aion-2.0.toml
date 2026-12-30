@@ -1,0 +1,27 @@
+id = "aion-labs_aion-2.0"
+label = "AionLabs: Aion-2.0"
+category = "TXT"
+platform = "openrouter"
+endpoint = "aion-labs/aion-2.0"
+description = "Aion-2.0 is a variant of DeepSeek V3.2 optimized for immersive roleplaying and storytelling. It is particularly strong at introducing tension, crises, and conflict into stories, making narratives feel more engaging...."
+
+[pricing]
+type = "real_time"
+input = 0.8
+output = 1.6
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 32768

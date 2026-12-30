@@ -1,0 +1,42 @@
+id = "moonshotai_kimi-k3.2-flash"
+label = "MoonshotAI: Kimi K3.2 Flash"
+category = "VISION"
+platform = "openrouter"
+endpoint = "moonshotai/kimi-k3.2-flash"
+description = "Kimi K3.2 Flash is a fast, cost-efficient multimodal reasoning model from Moonshot AI, and the first Flash tier in the Kimi family. It is suited for high-volume and latency-sensitive work..."
+
+[pricing]
+type = "real_time"
+input = 0.3
+output = 1.2
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 943718
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+]

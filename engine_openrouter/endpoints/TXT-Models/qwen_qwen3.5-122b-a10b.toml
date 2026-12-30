@@ -1,0 +1,27 @@
+id = "qwen_qwen3.5-122b-a10b"
+label = "Qwen: Qwen3.5-122B-A10B"
+category = "TXT"
+platform = "openrouter"
+endpoint = "qwen/qwen3.5-122b-a10b"
+description = "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of..."
+
+[pricing]
+type = "real_time"
+input = 0.26
+output = 2.08
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 65536

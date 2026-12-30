@@ -1,0 +1,19 @@
+id = "openai_gpt-6.2-cyber"
+label = "OpenAI: GPT-6.2 Cyber"
+category = "TXT"
+platform = "openrouter"
+endpoint = "openai/gpt-6.2-cyber"
+description = "GPT-6.2 Cyber is a reasoning model from OpenAI for authorized security research. It can help maintainers review code, write patches, and verify that fixes address reported vulnerabilities. Access is limited..."
+
+[pricing]
+type = "real_time"
+input = 40.0
+output = 200.0
+currency = "USD per 1M tokens"
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 128000

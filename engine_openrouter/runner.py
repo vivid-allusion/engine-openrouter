@@ -16,12 +16,15 @@ from .retry_policy import classify_error, request_with_retry
 
 
 def sampling(params):
-    """temperature/max_tokens for the request; a blank setting means the default."""
+    """The settings the profile carries, for the request; a blank temperature/max_tokens means the default."""
     out = {}
-    for key, default in (("temperature", 0.7), ("max_tokens", 1024)):
-        value = params.get(key)
+    for key, value in params.items():
         blank = value is None or (isinstance(value, str) and not value.strip())
-        out[key] = default if blank else value
+        default = {"temperature": 0.7, "max_tokens": 1024}.get(key)
+        if not blank:
+            out[key] = value
+        elif default is not None:
+            out[key] = default
     return out
 
 

@@ -1,0 +1,31 @@
+id = "qwen_qwen3.7-plus"
+label = "Qwen: Qwen3.7 Plus"
+category = "VISION"
+platform = "openrouter"
+endpoint = "qwen/qwen3.7-plus"
+description = "Qwen3.7-Plus is a cost-effective model in Alibaba's Qwen3.7 series. It supports text and image input with text output, building on the series' text capabilities with a comprehensive upgrade to its..."
+
+[pricing]
+type = "real_time"
+input = 0.32
+output = 1.28
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 131072

@@ -1,0 +1,12 @@
+id = "scaledown_toolcall_free"
+label = "ScaleDown: Toolcall (free)"
+category = "TXT"
+platform = "openrouter"
+endpoint = "scaledown/toolcall:free"
+description = "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool..."
+
+[pricing]
+type = "real_time"
+input = 0.0
+output = 0.0
+currency = "USD per 1M tokens"

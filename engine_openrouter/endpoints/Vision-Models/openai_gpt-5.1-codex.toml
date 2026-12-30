@@ -1,0 +1,25 @@
+id = "openai_gpt-5.1-codex"
+label = "OpenAI: GPT-5.1-Codex"
+category = "VISION"
+platform = "openrouter"
+endpoint = "openai/gpt-5.1-codex"
+description = "GPT-5.1-Codex is a specialized version of GPT-5.1 optimized for software engineering and coding workflows. It is designed for both interactive development sessions and long, independent execution of complex engineering tasks...."
+
+[pricing]
+type = "real_time"
+input = 1.25
+output = 10.0
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+]

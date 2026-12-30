@@ -1,0 +1,40 @@
+id = "z-ai_glm-5.3-flashx"
+label = "Z.ai: GLM 5.3 FlashX"
+category = "VISION"
+platform = "openrouter"
+endpoint = "z-ai/glm-5.3-flashx"
+description = "GLM-5.3-FlashX is the high-speed variant of Z.ai's GLM-5.3-Flash, a native multimodal model delivering inference speeds of up to 200 tokens/s. Built on the same hybrid sparse and linear attention architecture..."
+
+[pricing]
+type = "real_time"
+input = 0.37
+output = 1.25
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 131072
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "high", label = "high" },
+  { value = "low", label = "low" },
+]

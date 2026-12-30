@@ -1,0 +1,10 @@
+id = "openrouter_bodybuilder"
+label = "Body Builder (beta)"
+category = "TXT"
+platform = "openrouter"
+endpoint = "openrouter/bodybuilder"
+description = "Transform your natural language requests into structured OpenRouter API request objects. Describe what you want to accomplish with AI models, and Body Builder will construct the appropriate API calls. Example:..."
+
+[pricing]
+type = "real_time"
+currency = "USD per 1M tokens"

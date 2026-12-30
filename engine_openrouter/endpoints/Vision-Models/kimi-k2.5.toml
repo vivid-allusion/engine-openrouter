@@ -1,21 +1,19 @@
 id = "kimi-k2.5"
-label = "Kimi K2.5 (No Vision)"
+label = "MoonshotAI: Kimi K2.5"
 category = "VISION"
 platform = "openrouter"
 endpoint = "moonshotai/kimi-k2.5"
-description = "Moonshot AI's Kimi K2.5. Vision capabilities NOT available."
+description = "Kimi K2.5 is Moonshot AI's native multimodal model, delivering state-of-the-art visual coding capability and a self-directed agent swarm paradigm. Built on Kimi K2 with continued pretraining over approximately 15T mixed..."
 
 [pricing]
 type = "real_time"
-input = 0.60
-output = 3.00
+input = 0.6
+output = 3.0
 currency = "USD per 1M tokens"
-price_source = "openrouter.ai public Models list"
-price_read_on = "2026-12-24"
 
 [general]
 batch_mode = false
-enabled = false
+enabled = true
 
 [params.temperature]
 label = "Temperature"
@@ -28,6 +26,6 @@ step = 0.1
 [params.max_tokens]
 label = "Max Output Tokens"
 type = "integer"
-default = 8192
+default = 4096
 min = 1
-max = 200000
+max = 235929

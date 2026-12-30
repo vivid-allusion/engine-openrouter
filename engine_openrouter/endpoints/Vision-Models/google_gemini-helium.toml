@@ -1,0 +1,42 @@
+id = "google_gemini-helium"
+label = "Google: Gemini Helium"
+category = "VISION"
+platform = "openrouter"
+endpoint = "google/gemini-helium"
+description = "Gemini Helium is Google’s successor to Gemini Hydrogen. It accepts text, images, audio, PDFs and video and generates text. It supports reasoning, function calling, JSON Schema outputs and Google Search."
+
+[pricing]
+type = "real_time"
+input = 1.5
+output = 7.5
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 65536
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+  { value = "minimal", label = "minimal" },
+]

@@ -1,0 +1,44 @@
+id = "particle-ai_particle-1"
+label = "Particle AI: Particle-1"
+category = "VISION"
+platform = "openrouter"
+endpoint = "particle-ai/particle-1"
+description = "Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering work such as terminal workflows, codebase changes, and data..."
+
+[pricing]
+type = "real_time"
+input = 0.07
+output = 0.5
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 943718
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+  { value = "minimal", label = "minimal" },
+  { value = "none", label = "none" },
+]

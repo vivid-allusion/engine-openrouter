@@ -1,0 +1,31 @@
+id = "inclusionai_ling-3.2-air"
+label = "inclusionAI: Ling 3.2 Air"
+category = "VISION"
+platform = "openrouter"
+endpoint = "inclusionai/ling-3.2-air"
+description = "Ling-3.2-air is an open-weight, native multimodal model from inclusionAI designed to combine computational efficiency with strong reasoning, workflow automation, and professional document understanding. It employs a hybrid-linear Mixture-of-Experts (MoE) architecture..."
+
+[pricing]
+type = "real_time"
+input = 0.5
+output = 1.0
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 32768

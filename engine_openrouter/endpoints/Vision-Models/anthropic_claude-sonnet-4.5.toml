@@ -1,0 +1,31 @@
+id = "anthropic_claude-sonnet-4.5"
+label = "Anthropic: Claude Sonnet 4.5"
+category = "VISION"
+platform = "openrouter"
+endpoint = "anthropic/claude-sonnet-4.5"
+description = "Claude Sonnet 4.5 is Anthropic’s most advanced Sonnet model to date, optimized for real-world agents and coding workflows. It delivers state-of-the-art performance on coding benchmarks such as SWE-bench Verified, with..."
+
+[pricing]
+type = "real_time"
+input = 3.0
+output = 15.0
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 64000

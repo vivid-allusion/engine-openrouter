@@ -1,0 +1,27 @@
+id = "qwen_qwen3-32b"
+label = "Qwen: Qwen3 32B"
+category = "TXT"
+platform = "openrouter"
+endpoint = "qwen/qwen3-32b"
+description = "Qwen3-32B is a dense 32.8B parameter causal language model from the Qwen3 series, optimized for both complex reasoning and efficient dialogue. It supports seamless switching between a \"thinking\" mode for..."
+
+[pricing]
+type = "real_time"
+input = 0.08
+output = 0.28
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 16384

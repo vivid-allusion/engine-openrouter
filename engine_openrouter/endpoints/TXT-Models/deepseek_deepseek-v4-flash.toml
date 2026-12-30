@@ -1,0 +1,36 @@
+id = "deepseek_deepseek-v4-flash"
+label = "DeepSeek: DeepSeek V4 Flash 0423"
+category = "TXT"
+platform = "openrouter"
+endpoint = "deepseek/deepseek-v4-flash"
+description = "DeepSeek V4 Flash is an efficiency-optimized Mixture-of-Experts model from DeepSeek with 284B total parameters and 13B activated parameters, supporting a 1M-token context window. It is designed for fast inference and..."
+
+[pricing]
+type = "real_time"
+input = 0.09
+output = 0.18
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 393216
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "none", label = "none" },
+]

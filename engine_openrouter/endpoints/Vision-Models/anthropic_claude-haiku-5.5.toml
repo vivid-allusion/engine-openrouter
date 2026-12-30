@@ -1,0 +1,35 @@
+id = "anthropic_claude-haiku-5.5"
+label = "Anthropic: Claude Haiku 5.5"
+category = "VISION"
+platform = "openrouter"
+endpoint = "anthropic/claude-haiku-5.5"
+description = "Claude Haiku 5.5 is Anthropic's small, fast model for high-volume, cost-sensitive work such as summarization, subagents, and browser use. It succeeds Claude Haiku 4.5 with stronger coding, computer use, and..."
+
+[pricing]
+type = "real_time"
+input = 0.1
+output = 0.5
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 128000
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+  { value = "none", label = "none" },
+]

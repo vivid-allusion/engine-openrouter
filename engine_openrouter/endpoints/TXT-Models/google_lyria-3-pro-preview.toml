@@ -1,0 +1,27 @@
+id = "google_lyria-3-pro-preview"
+label = "Google: Lyria 3 Pro Preview"
+category = "TXT"
+platform = "openrouter"
+endpoint = "google/lyria-3-pro-preview"
+description = "Full-length songs are priced at $0.08 per song. Lyria 3 is Google's family of music generation models, available through the Gemini API. With Lyria 3, you can generate high-quality, 48kHz..."
+
+[pricing]
+type = "real_time"
+input = 0.0
+output = 0.0
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 65536

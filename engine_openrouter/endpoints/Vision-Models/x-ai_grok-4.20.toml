@@ -1,0 +1,31 @@
+id = "x-ai_grok-4.20"
+label = "SpaceXSI: Grok 4.20"
+category = "VISION"
+platform = "openrouter"
+endpoint = "x-ai/grok-4.20"
+description = "Grok 4.20 is a reasoning model from SpaceXSI with industry-leading speed and agentic tool calling capabilities. It combines the lowest hallucination rate on the market with strict prompt adherance, delivering..."
+
+[pricing]
+type = "real_time"
+input = 1.25
+output = 2.5
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 1800000

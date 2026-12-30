@@ -1,0 +1,31 @@
+id = "mistralai_ministral-14b-2512"
+label = "Mistral: Ministral 3 14B 2512"
+category = "VISION"
+platform = "openrouter"
+endpoint = "mistralai/ministral-14b-2512"
+description = "The largest model in the Ministral 3 family, Ministral 3 14B offers frontier capabilities and performance comparable to its larger Mistral Small 3.2 24B counterpart. A powerful and efficient language..."
+
+[pricing]
+type = "real_time"
+input = 0.2
+output = 0.2
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 209715

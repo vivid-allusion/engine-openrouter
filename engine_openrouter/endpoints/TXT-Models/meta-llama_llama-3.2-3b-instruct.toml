@@ -1,0 +1,27 @@
+id = "meta-llama_llama-3.2-3b-instruct"
+label = "Meta: Llama 3.2 3B Instruct"
+category = "TXT"
+platform = "openrouter"
+endpoint = "meta-llama/llama-3.2-3b-instruct"
+description = "Llama 3.2 3B is a 3-billion-parameter multilingual large language model, optimized for advanced natural language processing tasks like dialogue generation, reasoning, and summarization. Designed with the latest transformer architecture, it..."
+
+[pricing]
+type = "real_time"
+input = 0.05
+output = 0.33
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 117964

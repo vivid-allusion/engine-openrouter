@@ -1,0 +1,30 @@
+id = "anthropic_claude-mythos-5.2"
+label = "Anthropic: Claude Mythos 5.2"
+category = "TXT"
+platform = "openrouter"
+endpoint = "anthropic/claude-mythos-5.2"
+description = "Claude Mythos 5.2 is the same model as Claude Fable 5.2, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity..."
+
+[pricing]
+type = "real_time"
+input = 8.0
+output = 40.0
+currency = "USD per 1M tokens"
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 128000
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+]

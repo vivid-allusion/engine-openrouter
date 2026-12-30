@@ -1,0 +1,31 @@
+id = "openai_gpt-6.1-terra"
+label = "OpenAI: GPT-6.1 Terra"
+category = "TXT"
+platform = "openrouter"
+endpoint = "openai/gpt-6.1-terra"
+description = "GPT-6.1 Terra is the mid-tier model in OpenAI's GPT-6.1 series, priced below GPT-6.1 Sol. It is suited for everyday agentic, coding, and writing work, is particularly strong at understanding screenshots..."
+
+[pricing]
+type = "real_time"
+input = 1.0
+output = 5.0
+currency = "USD per 1M tokens"
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 128000
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+  { value = "none", label = "none" },
+]

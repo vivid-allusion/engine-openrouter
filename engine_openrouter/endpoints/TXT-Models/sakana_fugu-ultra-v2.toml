@@ -1,0 +1,21 @@
+id = "sakana_fugu-ultra-v2"
+label = "Sakana: Fugu Ultra v2"
+category = "TXT"
+platform = "openrouter"
+endpoint = "sakana/fugu-ultra-v2"
+description = "Fugu Ultra v2 is the higher-performance model in Sakana AI's Fugu family. Rather than a single monolithic model, Fugu is a learned multi-agent orchestration system: a language model trained to..."
+
+[pricing]
+type = "real_time"
+input = 5.0
+output = 30.0
+currency = "USD per 1M tokens"
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+]

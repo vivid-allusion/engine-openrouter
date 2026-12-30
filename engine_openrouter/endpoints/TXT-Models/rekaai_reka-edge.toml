@@ -1,0 +1,27 @@
+id = "rekaai_reka-edge"
+label = "Reka Edge"
+category = "TXT"
+platform = "openrouter"
+endpoint = "rekaai/reka-edge"
+description = "Reka Edge is an extremely efficient 7B multimodal vision-language model that accepts image/video+text inputs and generates text outputs. This model is optimized specifically to deliver industry-leading performance in image understanding,..."
+
+[pricing]
+type = "real_time"
+input = 0.1
+output = 0.1
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 14745

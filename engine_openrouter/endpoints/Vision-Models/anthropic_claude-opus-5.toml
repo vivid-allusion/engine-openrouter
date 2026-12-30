@@ -1,0 +1,35 @@
+id = "anthropic_claude-opus-5"
+label = "Anthropic: Claude Opus 5"
+category = "VISION"
+platform = "openrouter"
+endpoint = "anthropic/claude-opus-5"
+description = "Claude Opus 5 is Anthropic’s flagship model for demanding reasoning, coding, and long-horizon agentic work. It is particularly strong at end-to-end software tasks, code review and bug finding, visual analysis..."
+
+[pricing]
+type = "real_time"
+input = 5.0
+output = 25.0
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 128000
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+  { value = "none", label = "none" },
+]

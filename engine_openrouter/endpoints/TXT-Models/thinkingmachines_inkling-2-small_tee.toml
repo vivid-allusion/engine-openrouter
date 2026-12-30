@@ -1,0 +1,30 @@
+id = "thinkingmachines_inkling-2-small_tee"
+label = "Thinking Machines: Inkling 2 Small (TEE)"
+category = "TXT"
+platform = "openrouter"
+endpoint = "thinkingmachines/inkling-2-small:tee"
+description = "Inkling 2 Small is an open-weight multimodal mixture-of-experts reasoning model from Thinking Machines Lab, with 17B active parameters out of 594B total. It is the first model in the second..."
+
+[pricing]
+type = "real_time"
+input = 0.3
+output = 1.0
+currency = "USD per 1M tokens"
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 471859
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+  { value = "minimal", label = "minimal" },
+]

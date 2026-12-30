@@ -1,0 +1,19 @@
+id = "scaledown_extract"
+label = "ScaleDown: Extract"
+category = "TXT"
+platform = "openrouter"
+endpoint = "scaledown/extract"
+description = "Extract is a description-driven entity extraction model from ScaleDown. Instead of a fixed set of entity types, callers describe the fields they want in plain English through `provider.options.scaledown.entities`, and the..."
+
+[pricing]
+type = "real_time"
+input = 0.04
+output = 0.0
+currency = "USD per 1M tokens"
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 900000

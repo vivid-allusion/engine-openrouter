@@ -1,0 +1,19 @@
+id = "scaledown_summarize"
+label = "ScaleDown: Summarize"
+category = "TXT"
+platform = "openrouter"
+endpoint = "scaledown/summarize"
+description = "Summarize is an abstractive summarization model from ScaleDown. It condenses long text and documents into a fluent, faithful rewrite rather than lifting sentences from the source, and is suited for..."
+
+[pricing]
+type = "real_time"
+input = 0.04
+output = 0.0
+currency = "USD per 1M tokens"
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4000
+min = 1
+max = 4000

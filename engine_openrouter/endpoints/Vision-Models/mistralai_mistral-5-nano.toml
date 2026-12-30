@@ -1,0 +1,32 @@
+id = "mistralai_mistral-5-nano"
+label = "Mistral: Mistral 5 Nano"
+category = "VISION"
+platform = "openrouter"
+endpoint = "mistralai/mistral-5-nano"
+description = "Mistral 5 Nano aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads in latency-sensitive scenarios. It offers a..."
+
+[pricing]
+type = "real_time"
+input = 0.042
+output = 0.12
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 262144
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "high", label = "high" },
+  { value = "low", label = "low" },
+]

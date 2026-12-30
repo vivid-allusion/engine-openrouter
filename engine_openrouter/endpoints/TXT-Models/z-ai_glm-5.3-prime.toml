@@ -1,0 +1,36 @@
+id = "z-ai_glm-5.3-prime"
+label = "Z.ai: GLM 5.3 Prime"
+category = "TXT"
+platform = "openrouter"
+endpoint = "z-ai/glm-5.3-prime"
+description = "GLM-5.3-Prime is the high-speed variant of Z.ai's GLM-5.3, inheriting its full capabilities while delivering 1.5–2× the output throughput through inference acceleration. It supports text input and output with a 1M-token..."
+
+[pricing]
+type = "real_time"
+input = 1.68
+output = 5.28
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 131072
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "high", label = "high" },
+  { value = "low", label = "low" },
+]

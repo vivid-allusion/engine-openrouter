@@ -1,0 +1,30 @@
+id = "openai_gpt-5.4"
+label = "OpenAI: GPT-5.4"
+category = "TXT"
+platform = "openrouter"
+endpoint = "openai/gpt-5.4"
+description = "GPT-5.4 is OpenAI’s latest frontier model, unifying the Codex and GPT lines into a single system. It features a 1M+ token context window (922K input, 128K output) with support for..."
+
+[pricing]
+type = "real_time"
+input = 2.5
+output = 15.0
+currency = "USD per 1M tokens"
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 128000
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+  { value = "none", label = "none" },
+]

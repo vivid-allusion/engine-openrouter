@@ -1,0 +1,27 @@
+id = "nvidia_nemotron-3.5-super-vl"
+label = "NVIDIA: Nemotron 3.5 Super VL"
+category = "TXT"
+platform = "openrouter"
+endpoint = "nvidia/nemotron-3.5-super-vl"
+description = "NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text, images, documents, GUI screenshots, and video..."
+
+[pricing]
+type = "real_time"
+input = 0.15
+output = 0.47
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 943718

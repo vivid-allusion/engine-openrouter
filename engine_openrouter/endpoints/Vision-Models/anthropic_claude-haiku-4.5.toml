@@ -1,0 +1,31 @@
+id = "anthropic_claude-haiku-4.5"
+label = "Anthropic: Claude Haiku 4.5"
+category = "VISION"
+platform = "openrouter"
+endpoint = "anthropic/claude-haiku-4.5"
+description = "Claude Haiku 4.5 is Anthropic’s fastest and most efficient model, delivering near-frontier intelligence at a fraction of the cost and latency of larger Claude models. Matching Claude Sonnet 4’s performance..."
+
+[pricing]
+type = "real_time"
+input = 1.0
+output = 5.0
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 64000

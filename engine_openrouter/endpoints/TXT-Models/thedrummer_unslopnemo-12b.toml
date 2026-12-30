@@ -1,0 +1,27 @@
+id = "thedrummer_unslopnemo-12b"
+label = "TheDrummer: UnslopNemo 12B"
+category = "TXT"
+platform = "openrouter"
+endpoint = "thedrummer/unslopnemo-12b"
+description = "UnslopNemo v4.1 is the latest addition from the creator of Rocinante, designed for adventure writing and role-play scenarios."
+
+[pricing]
+type = "real_time"
+input = 0.4
+output = 0.4
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 819200

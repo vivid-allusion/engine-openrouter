@@ -1,0 +1,27 @@
+id = "qwen_qwen3.6-35b-a3b"
+label = "Qwen: Qwen3.6 35B A3B"
+category = "TXT"
+platform = "openrouter"
+endpoint = "qwen/qwen3.6-35b-a3b"
+description = "Qwen3.6-35B-A3B is an open-weight multimodal model from Alibaba Cloud with 35 billion total parameters and 3 billion active parameters per token. It uses a hybrid sparse mixture-of-experts architecture combining Gated..."
+
+[pricing]
+type = "real_time"
+input = 0.12
+output = 0.9
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 65536

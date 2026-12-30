@@ -1,0 +1,31 @@
+id = "openai_gpt-5.6-terra-pro"
+label = "OpenAI: GPT-5.6 Terra Pro"
+category = "TXT"
+platform = "openrouter"
+endpoint = "openai/gpt-5.6-terra-pro"
+description = "GPT-5.6 Terra Pro is the same underlying model as [GPT-5.6 Terra](https://openrouter.ai/openai/gpt-5.6-terra), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more..."
+
+[pricing]
+type = "real_time"
+input = 2.0
+output = 12.0
+currency = "USD per 1M tokens"
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 128000
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+  { value = "none", label = "none" },
+]

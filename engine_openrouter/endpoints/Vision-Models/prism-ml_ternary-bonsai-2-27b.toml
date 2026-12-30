@@ -1,0 +1,40 @@
+id = "prism-ml_ternary-bonsai-2-27b"
+label = "PrismML: Ternary Bonsai 2 27B"
+category = "VISION"
+platform = "openrouter"
+endpoint = "prism-ml/ternary-bonsai-2-27b"
+description = "Bonsai 2 27B is a 27B-parameter reasoning model from PrismML derived from Qwen3.8-27B. It supports coding, mathematics, tool calling, and image understanding with a 262K-token context window. Ternary compression shrinks..."
+
+[pricing]
+type = "real_time"
+input = 0.075
+output = 0.5
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 32768
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "xhigh", label = "xhigh" },
+  { value = "medium", label = "medium" },
+  { value = "none", label = "none" },
+]

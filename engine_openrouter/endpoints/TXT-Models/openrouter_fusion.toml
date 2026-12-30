@@ -1,0 +1,10 @@
+id = "openrouter_fusion"
+label = "OpenRouter: Fusion"
+category = "TXT"
+platform = "openrouter"
+endpoint = "openrouter/fusion"
+description = "Fusion turns your prompt into a small multi-model deliberation. Each request bills at the rates of the models it calls (API pricing shows -1). A panel of expert models (see..."
+
+[pricing]
+type = "real_time"
+currency = "USD per 1M tokens"

@@ -1,0 +1,16 @@
+id = "juice_juice-1"
+label = "MagicPath: Juice 1"
+category = "VISION"
+platform = "openrouter"
+endpoint = "juice/juice-1"
+description = "Juice 1 is a design model from MagicPath. Given a prompt describing a page, and optionally up to four reference images such as screenshots or logos, it returns one complete..."
+
+[pricing]
+type = "real_time"
+input = 4.0
+output = 22.0
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true

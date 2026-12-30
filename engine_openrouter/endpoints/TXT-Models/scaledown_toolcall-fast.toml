@@ -1,0 +1,19 @@
+id = "scaledown_toolcall-fast"
+label = "ScaleDown: Toolcall Fast"
+category = "TXT"
+platform = "openrouter"
+endpoint = "scaledown/toolcall-fast"
+description = "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency. It is constrained to the tools you..."
+
+[pricing]
+type = "real_time"
+input = 0.04
+output = 0.0
+currency = "USD per 1M tokens"
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 90000

@@ -1,0 +1,38 @@
+id = "anthropic_claude-opus-4.6"
+label = "Anthropic: Claude Opus 4.6"
+category = "TXT"
+platform = "openrouter"
+endpoint = "anthropic/claude-opus-4.6"
+description = "Opus 4.6 is Anthropic’s strongest model for coding and long-running professional tasks. It is built for agents that operate across entire workflows rather than single prompts, making it especially effective..."
+
+[pricing]
+type = "real_time"
+input = 5.0
+output = 25.0
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 128000
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+  { value = "none", label = "none" },
+]

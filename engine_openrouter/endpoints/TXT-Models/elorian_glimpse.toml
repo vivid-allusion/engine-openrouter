@@ -1,0 +1,27 @@
+id = "elorian_glimpse"
+label = "Elorian: Glimpse"
+category = "TXT"
+platform = "openrouter"
+endpoint = "elorian/glimpse"
+description = "Glimpse is a multimodal visual reasoning model from Elorian, built for visual understanding and complex visual reasoning in the physical world. It reasons directly over images and video rather than..."
+
+[pricing]
+type = "real_time"
+input = 0.6
+output = 3.0
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 256000

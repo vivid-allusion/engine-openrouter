@@ -1,0 +1,27 @@
+id = "morph_morph-v3-fast"
+label = "Morph: Morph V3 Fast"
+category = "TXT"
+platform = "openrouter"
+endpoint = "morph/morph-v3-fast"
+description = "Morph's fastest apply model for code edits. ~10,500 tokens/sec with 96% accuracy for rapid code transformations. The model requires the prompt to be in the following format: <instruction>{instruction}</instruction> <code>{initial_code}</code> <update>{edit_snippet}</update>..."
+
+[pricing]
+type = "real_time"
+input = 0.8
+output = 1.2
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 131072

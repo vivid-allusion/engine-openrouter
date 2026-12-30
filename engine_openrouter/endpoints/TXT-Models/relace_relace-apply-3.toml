@@ -1,0 +1,19 @@
+id = "relace_relace-apply-3"
+label = "Relace: Relace Apply 3"
+category = "TXT"
+platform = "openrouter"
+endpoint = "relace/relace-apply-3"
+description = "Relace Apply 3 is a specialized code-patching LLM that merges AI-suggested edits straight into your source files. It can apply updates from GPT-4o, Claude, and others into your files at..."
+
+[pricing]
+type = "real_time"
+input = 0.85
+output = 1.25
+currency = "USD per 1M tokens"
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 128000

@@ -1,0 +1,22 @@
+id = "openai_gpt-5.2-codex"
+label = "OpenAI: GPT-5.2-Codex"
+category = "TXT"
+platform = "openrouter"
+endpoint = "openai/gpt-5.2-codex"
+description = "GPT-5.2-Codex is an upgraded version of GPT-5.1-Codex optimized for software engineering and coding workflows. It is designed for both interactive development sessions and long, independent execution of complex engineering tasks...."
+
+[pricing]
+type = "real_time"
+input = 1.75
+output = 14.0
+currency = "USD per 1M tokens"
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+]

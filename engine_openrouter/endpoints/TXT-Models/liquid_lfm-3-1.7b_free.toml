@@ -1,0 +1,27 @@
+id = "liquid_lfm-3-1.7b_free"
+label = "LiquidAI: LFM3-1.7B (free)"
+category = "TXT"
+platform = "openrouter"
+endpoint = "liquid/lfm-3-1.7b:free"
+description = "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used..."
+
+[pricing]
+type = "real_time"
+input = 0.0
+output = 0.0
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 8192

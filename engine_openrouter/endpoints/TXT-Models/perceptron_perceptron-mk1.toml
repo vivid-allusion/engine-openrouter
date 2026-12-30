@@ -1,0 +1,27 @@
+id = "perceptron_perceptron-mk1"
+label = "Perceptron: Perceptron Mk1"
+category = "TXT"
+platform = "openrouter"
+endpoint = "perceptron/perceptron-mk1"
+description = "Perceptron Mk1 (Mark One) is Perceptron's highest-quality vision-language model for video and embodied reasoning.** It accepts image and video inputs paired with natural language queries, and produces detailed visual understanding..."
+
+[pricing]
+type = "real_time"
+input = 0.15
+output = 1.5
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 8192

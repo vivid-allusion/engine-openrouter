@@ -1,0 +1,31 @@
+id = "anthropic_claude-sonnet-5"
+label = "Anthropic: Claude Sonnet 5"
+category = "TXT"
+platform = "openrouter"
+endpoint = "anthropic/claude-sonnet-5"
+description = "Sonnet 5 is Anthropic's most capable Sonnet-class model, with frontier performance across coding, agents, and professional work. It supports adaptive thinking with selectable reasoning effort levels (low, medium, high, max,..."
+
+[pricing]
+type = "real_time"
+input = 2.0
+output = 10.0
+currency = "USD per 1M tokens"
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 128000
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+  { value = "none", label = "none" },
+]

@@ -1,0 +1,31 @@
+id = "anthropic_claude-opus-4.7"
+label = "Anthropic: Claude Opus 4.7"
+category = "TXT"
+platform = "openrouter"
+endpoint = "anthropic/claude-opus-4.7"
+description = "Opus 4.7 is the next generation of Anthropic's Opus family, built for long-running, asynchronous agents. Building on the coding and agentic strengths of Opus 4.6, it delivers stronger performance on..."
+
+[pricing]
+type = "real_time"
+input = 5.0
+output = 25.0
+currency = "USD per 1M tokens"
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 128000
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+  { value = "none", label = "none" },
+]

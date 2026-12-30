@@ -1,0 +1,36 @@
+id = "nvidia_nemotron-3-ultra-550b-a55b"
+label = "NVIDIA: Nemotron 3 Ultra"
+category = "TXT"
+platform = "openrouter"
+endpoint = "nvidia/nemotron-3-ultra-550b-a55b"
+description = "NVIDIA Nemotron 3 Ultra is an open frontier-reasoning and orchestration model from NVIDIA, with 55B active parameters out of 550B total (MoE). Built on a hybrid Transformer-Mamba mixture-of-experts architecture, it..."
+
+[pricing]
+type = "real_time"
+input = 0.3
+output = 1.2
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 235929
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "none", label = "none" },
+]

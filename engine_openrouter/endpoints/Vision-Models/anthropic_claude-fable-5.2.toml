@@ -1,0 +1,34 @@
+id = "anthropic_claude-fable-5.2"
+label = "Anthropic: Claude Fable 5.2"
+category = "VISION"
+platform = "openrouter"
+endpoint = "anthropic/claude-fable-5.2"
+description = "Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in coding, reasoning, and vision. In prerelease testing it completed otherwise-infeasible..."
+
+[pricing]
+type = "real_time"
+input = 8.0
+output = 40.0
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 128000
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "high", label = "high" },
+  { value = "medium", label = "medium" },
+  { value = "low", label = "low" },
+]

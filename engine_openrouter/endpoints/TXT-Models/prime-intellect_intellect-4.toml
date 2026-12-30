@@ -1,0 +1,36 @@
+id = "prime-intellect_intellect-4"
+label = "Prime Intellect: INTELLECT-4"
+category = "TXT"
+platform = "openrouter"
+endpoint = "prime-intellect/intellect-4"
+description = "INTELLECT-4 is a 284B-parameter Mixture-of-Experts model (13B active) from Prime Intellect, post-trained from DeepSeek-V4-Flash-Base for long-running agentic work. It is trained as a recursive language model: it acts by writing..."
+
+[pricing]
+type = "real_time"
+input = 0.1
+output = 0.4
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 131072
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "max", label = "max" },
+  { value = "high", label = "high" },
+  { value = "low", label = "low" },
+]

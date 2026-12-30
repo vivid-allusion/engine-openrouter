@@ -1,0 +1,31 @@
+id = "mistralai_pixtral-large-2502"
+label = "Mistral: Pixtral Large 2502"
+category = "VISION"
+platform = "openrouter"
+endpoint = "mistralai/pixtral-large-2502"
+description = "Pixtral Large 2502 is the February 2025 version of Mistral AI's large multimodal model, following [Pixtral Large 2411](https://openrouter.ai/mistralai/pixtral-large-2411). It accepts text and image input, including documents, charts, and natural images,..."
+
+[pricing]
+type = "real_time"
+input = 2.0
+output = 6.0
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 102400

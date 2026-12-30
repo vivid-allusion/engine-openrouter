@@ -1,0 +1,40 @@
+id = "google_gemini-nano-banana-3"
+label = "Google: Nano Banana 3"
+category = "VISION"
+platform = "openrouter"
+endpoint = "google/gemini-nano-banana-3"
+description = "Nano Banana 3 (Gemini Nano Banana 3) is Google's image generation and editing model, succeeding Nano Banana 2.1. It accepts text and image inputs and returns images with optional text...."
+
+[pricing]
+type = "real_time"
+input = 1.5
+output = 7.5
+currency = "USD per 1M tokens"
+
+[general]
+batch_mode = false
+enabled = true
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 65536
+
+[params.reasoning_effort]
+label = "Reasoning effort"
+type = "select"
+options = [
+  { value = "high", label = "high" },
+  { value = "minimal", label = "minimal" },
+  { value = "none", label = "none" },
+]

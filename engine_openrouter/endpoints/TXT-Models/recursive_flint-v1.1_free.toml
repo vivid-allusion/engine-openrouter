@@ -1,0 +1,27 @@
+id = "recursive_flint-v1.1_free"
+label = "Recursive: Flint 1.1 (free)"
+category = "TXT"
+platform = "openrouter"
+endpoint = "recursive/flint-v1.1:free"
+description = "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. It improves agentic coding, multi-turn tool use, and..."
+
+[pricing]
+type = "real_time"
+input = 0.0
+output = 0.0
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 235929

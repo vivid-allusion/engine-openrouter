@@ -1,14 +1,14 @@
 id = "gpt-4o"
-label = "GPT-4o"
+label = "OpenAI: GPT-4o"
 category = "TXT"
 platform = "openrouter"
 endpoint = "openai/gpt-4o"
-description = "OpenAI's GPT-4o multimodal model. Top-tier reasoning and text generation."
+description = "GPT-4o (\"o\" for \"omni\") is OpenAI's latest AI model, supporting both text and image inputs with text outputs. It maintains the intelligence level of [GPT-4 Turbo](/models/openai/gpt-4-turbo) while being twice as..."
 
 [pricing]
 type = "real_time"
-input = 2.50
-output = 10.00
+input = 2.5
+output = 10.0
 currency = "USD per 1M tokens"
 
 [params.temperature]
@@ -24,4 +24,4 @@ label = "Max Output Tokens"
 type = "integer"
 default = 4096
 min = 1
-max = 200000
+max = 16384

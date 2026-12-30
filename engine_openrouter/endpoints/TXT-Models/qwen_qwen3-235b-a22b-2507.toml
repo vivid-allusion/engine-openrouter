@@ -1,0 +1,27 @@
+id = "qwen_qwen3-235b-a22b-2507"
+label = "Qwen: Qwen3 235B A22B Instruct 2507"
+category = "TXT"
+platform = "openrouter"
+endpoint = "qwen/qwen3-235b-a22b-2507"
+description = "Qwen3-235B-A22B-Instruct-2507 is a multilingual, instruction-tuned mixture-of-experts language model based on the Qwen3-235B architecture, with 22B active parameters per forward pass. It is optimized for general-purpose text generation, including instruction following,..."
+
+[pricing]
+type = "real_time"
+input = 0.09
+output = 0.55
+currency = "USD per 1M tokens"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.5
+min = 0.0
+max = 2.0
+step = 0.1
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+default = 4096
+min = 1
+max = 16384
