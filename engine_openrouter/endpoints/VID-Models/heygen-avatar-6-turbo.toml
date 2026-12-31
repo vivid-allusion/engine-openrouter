@@ -1,0 +1,14 @@
+id = "heygen-avatar-6-turbo"
+label = "HeyGen: Avatar 6 Turbo"
+category = "VID"
+platform = "openrouter"
+endpoint = "heygen/heygen-avatar-6-turbo"
+description = "HeyGen: Avatar 6 Turbo is the faster, lower-cost variant of HeyGen's Avatar 6 avatar video model. It turns a single photo, a short reference video, or both into a lip-synced..."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "1080p", label = "1080p" },
+  { value = "2K", label = "2K" },
+]

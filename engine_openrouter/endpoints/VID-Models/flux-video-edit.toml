@@ -1,0 +1,13 @@
+id = "flux-video-edit"
+label = "Black Forest Labs: FLUX Video Edit"
+category = "VID"
+platform = "openrouter"
+endpoint = "black-forest-labs/flux-video-edit"
+description = "FLUX Video Edit [fast] takes a source video and an edit prompt and returns a precisely edited video. Add, remove, or replace objects and characters, rebuild the setting, edit on-screen..."
+
+[params.task]
+label = "Task"
+type = "select"
+options = [
+  { value = "edit", label = "edit" },
+]

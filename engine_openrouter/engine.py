@@ -1,6 +1,7 @@
 import base64
 import json
 import os
+import time
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -74,8 +75,9 @@ class Engine:
                 continue
 
             try:
-                if media_type == "image":
-                    dest = self._make_image(client, prompt, item, idx)
+                if media_type in ("image", "video"):
+                    make = self._make_image if media_type == "image" else self._make_video
+                    dest = make(client, prompt, item, idx)
                     results.append(
                         OutputFile(
                             source_path=item.path,
@@ -179,6 +181,33 @@ class Engine:
         ext = params.get("output_format", "png")
         dest = self._output_dir / f"{self._now_string()}-{item.path.stem}-{idx}.{ext}"
         dest.write_bytes(data)
+        return dest
+
+    def _make_video(self, client, prompt: str, item: InputFile, idx: int) -> Path:
+        from openai import HttpxBinaryResponseContent
+
+        body = {
+            "model": self._profile["endpoint"],
+            "prompt": prompt,
+            **sampling(self._profile.get("parameters", {})),
+        }
+        urls = item.reference_urls[: self._profile.get("max_references", 0)]
+        if urls:
+            body["frame_images"] = [
+                {"type": "image_url", "image_url": {"url": urls[0]}, "frame_type": "first_frame"}
+            ]
+        # A replayed submit could bill a second video.
+        job = client.with_options(max_retries=0).post("/videos", body=body, cast_to=object)
+        # The job is already paid for, so one failed request must not lose it.
+        client = client.with_options(max_retries=4)
+        path = f"/videos/{job['id']}"
+        while (state := client.get(path, cast_to=object))["status"] in ("pending", "in_progress"):
+            time.sleep(5)
+        if state["status"] != "completed":
+            raise ValueError(f"OpenRouter video {state['status']}: {state.get('error') or 'no reason given'}")
+        video = client.get(f"{path}/content?index=0", cast_to=HttpxBinaryResponseContent)
+        dest = self._output_dir / f"{self._now_string()}-{item.path.stem}-{idx}.mp4"
+        dest.write_bytes(video.content)
         return dest
 
     def _now_string(self) -> str:

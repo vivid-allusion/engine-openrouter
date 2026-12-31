@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: video
+endpoint: "meta/muse-video-2"
+description: "Meta: Muse Video 2"
+parameters: {}
+max_references: 0
+prompt_prefix: ""
+prompt_suffix: ""

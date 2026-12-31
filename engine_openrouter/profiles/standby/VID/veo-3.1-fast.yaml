@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: video
+endpoint: "google/veo-3.1-fast"
+description: "Google: Veo 3.1 Fast"
+parameters: {}
+max_references: 1
+prompt_prefix: ""
+prompt_suffix: ""

@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: video
+endpoint: "heygen/heygen-avatar-6"
+description: "HeyGen: Avatar 6"
+parameters: {}
+max_references: 0
+prompt_prefix: ""
+prompt_suffix: ""

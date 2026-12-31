@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: video
+endpoint: "alibaba/wan-3.0"
+description: "Alibaba: Wan 3.0"
+parameters: {}
+max_references: 1
+prompt_prefix: ""
+prompt_suffix: ""

@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: video
+endpoint: "minimax/hailuo-2.3"
+description: "MiniMax: Hailuo 2.3"
+parameters: {}
+max_references: 1
+prompt_prefix: ""
+prompt_suffix: ""

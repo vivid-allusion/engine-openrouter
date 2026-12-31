@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: video
+endpoint: "bytedance/seedance-2.5-flash"
+description: "ByteDance: Seedance 2.5 Flash"
+parameters: {}
+max_references: 1
+prompt_prefix: ""
+prompt_suffix: ""

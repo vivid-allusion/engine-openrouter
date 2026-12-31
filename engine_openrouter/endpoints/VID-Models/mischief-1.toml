@@ -1,0 +1,37 @@
+id = "mischief-1"
+label = "TBC: mischief 1"
+category = "VID"
+platform = "openrouter"
+endpoint = "tbc/mischief-1"
+description = "TBC mischief 1 is the world's first neuron-derived video model from The Biological Computing Co. It supports image to video and is a fast and affordable way to bring ideas..."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+]
+
+[params.size]
+label = "Size"
+type = "select"
+options = [
+  { value = "854x480", label = "854x480" },
+  { value = "1280x720", label = "1280x720" },
+]
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 3, label = "3" },
+  { value = 5, label = "5" },
+]

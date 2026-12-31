@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: video
+endpoint: "black-forest-labs/flux-video-upscale"
+description: "Black Forest Labs: FLUX Video Upscale V2"
+parameters: {}
+max_references: 0
+prompt_prefix: ""
+prompt_suffix: ""

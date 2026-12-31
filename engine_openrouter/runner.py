@@ -93,10 +93,14 @@ def run_item(engine, client, item, idx, total, state) -> list[OutputFile]:
             )
         ]
     try:
-        if media_type == "image":
-            dest = request_with_retry(
-                engine, lambda: engine._make_image(client, prompt, item, idx), prefix
-            )
+        if media_type in ("image", "video"):
+            if media_type == "image":
+                dest = request_with_retry(
+                    engine, lambda: engine._make_image(client, prompt, item, idx), prefix
+                )
+            else:
+                # Not retried as a whole: that would submit, and bill, a second video.
+                dest = engine._make_video(client, prompt, item, idx)
             state.note_success()
             return [
                 OutputFile(

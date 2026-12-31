@@ -1,0 +1,66 @@
+id = "gemini-omni-1.2-flash"
+label = "Google: Gemini Omni 1.2 Flash"
+category = "VID"
+platform = "openrouter"
+endpoint = "google/gemini-omni-1.2-flash"
+description = "Gemini Omni 1.2 Flash is Google's native multimodal video generation and editing model, the successor to Gemini Omni 1.1 Flash. It generates clips up to 15 seconds long with native..."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4K", label = "4K" },
+  { value = "360p", label = "360p" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+
+[params.size]
+label = "Size"
+type = "select"
+options = [
+  { value = "1280x720", label = "1280x720" },
+  { value = "720x1280", label = "720x1280" },
+  { value = "1920x1080", label = "1920x1080" },
+  { value = "1080x1920", label = "1080x1920" },
+  { value = "3840x2160", label = "3840x2160" },
+  { value = "2160x3840", label = "2160x3840" },
+  { value = "640x360", label = "640x360" },
+  { value = "360x640", label = "360x640" },
+]
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 3, label = "3" },
+  { value = 4, label = "4" },
+  { value = 5, label = "5" },
+  { value = 6, label = "6" },
+  { value = 7, label = "7" },
+  { value = 8, label = "8" },
+  { value = 9, label = "9" },
+  { value = 10, label = "10" },
+  { value = 11, label = "11" },
+  { value = 12, label = "12" },
+  { value = 13, label = "13" },
+  { value = 14, label = "14" },
+  { value = 15, label = "15" },
+]
+
+[params.task]
+label = "Task"
+type = "select"
+options = [
+  { value = "generate", label = "generate" },
+  { value = "edit", label = "edit" },
+  { value = "extend", label = "extend" },
+]

@@ -1,7 +1,8 @@
-"""Write the model TOMLs from OpenRouter's lists: image models and standby profiles, chat (TXT) and vision models.
+"""Write the model TOMLs from OpenRouter's lists: image and video models with standby profiles, chat (TXT) and vision models.
 
     python scripts/refresh_models.py                # asks OpenRouter (/images/models and /models)
     python scripts/refresh_models.py --list FILE    # reads FILE (the JSON of GET /api/v1/models or /images/models); writes only what it holds
+    python scripts/refresh_models.py --videos [FILE]  # the video models only: asks OpenRouter (/videos/models), or reads FILE (its JSON)
 """
 
 from __future__ import annotations
@@ -17,12 +18,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENDPOINTS = ROOT / "engine_openrouter" / "endpoints"
-TOMLS = ENDPOINTS / "IMG-Models"
 TXT = ENDPOINTS / "TXT-Models"
 VISION = ENDPOINTS / "Vision-Models"
-STANDBY = ROOT / "engine_openrouter" / "profiles" / "standby" / "IMG"
+STANDBY = ROOT / "engine_openrouter" / "profiles" / "standby"
 URL = "https://openrouter.ai/api/v1/images/models"
 MODELS_URL = "https://openrouter.ai/api/v1/models"
+VIDEOS_URL = "https://openrouter.ai/api/v1/videos/models"
 LISTS = {"aspect_ratio": "Aspect ratio", "resolution": "Resolution", "quality": "Quality",
          "background": "Background", "output_format": "Output format"}
 
@@ -49,6 +50,25 @@ def render(model: dict) -> tuple[str, str]:
     profile = ["platform: openrouter", "media_type: image", f"endpoint: {value(mid)}",
                f"description: {value(label)}", "parameters: {}",
                f"max_references: {sp.get('input_references', {}).get('max', 0)}",
+               'prompt_prefix: ""', 'prompt_suffix: ""']
+    return "\n".join(lines) + "\n", "\n".join(profile) + "\n"
+
+
+def render_video(model: dict) -> tuple[str, str]:
+    """The TOML and the standby profile of one video model."""
+    mid, label = model["id"], model["name"]
+    lines = [f"id = {value(mid.split('/')[-1])}", f"label = {value(label)}", 'category = "VID"', 'platform = "openrouter"',
+             f"endpoint = {value(mid)}", f"description = {value(model['description'])}"]
+    for output in model["output_modalities"]:
+        for name, spec in output["supported_parameters"].items():
+            if spec["type"] == "enum":
+                lines += ["", f"[params.{name}]", f"label = {value(name.replace('_', ' ').capitalize())}",
+                          'type = "select"', "options = ["]
+                lines += [f"  {{ value = {value(v)}, label = {value(str(v))} }}," for v in spec["values"]]
+                lines.append("]")
+    takes_still = "first_frame" in (model["supported_frame_images"] or [])
+    profile = ["platform: openrouter", "media_type: video", f"endpoint: {value(mid)}",
+               f"description: {value(label)}", "parameters: {}", f"max_references: {int(takes_still)}",
                'prompt_prefix: ""', 'prompt_suffix: ""']
     return "\n".join(lines) + "\n", "\n".join(profile) + "\n"
 
@@ -113,17 +133,19 @@ def write_chat(text: str) -> None:
     print(f"{len(models)} TXT and {sum(p.parent == VISION for p in files)} Vision models written")
 
 
-def write_images(text: str) -> None:
+def write_shelf(text: str, shelf: str, draw) -> None:
+    """TOMLs and standby profiles of one shelf, IMG or VID."""
+    tomls, standby = ENDPOINTS / f"{shelf}-Models", STANDBY / shelf
     # Everything is rendered before anything is removed, so a failed run leaves the list as it was.
-    files = {m["id"].split("/")[-1]: render(m) for m in json.loads(text)["data"]}
+    files = {m["id"].split("/")[-1]: draw(m) for m in json.loads(text)["data"]}
     if not files:
-        sys.exit("no image models found; nothing changed")
-    for old in [*TOMLS.glob("*.toml"), *STANDBY.glob("*.yaml")]:
+        sys.exit(f"no {shelf} models found; nothing changed")
+    for old in [*tomls.glob("*.toml"), *standby.glob("*.yaml")]:
         old.unlink()
     for short, (toml, profile) in files.items():
-        (TOMLS / f"{short}.toml").write_text(toml, encoding="utf-8", newline="\n")
-        (STANDBY / f"{short}.yaml").write_text(profile, encoding="utf-8", newline="\n")
-    print(f"{len(files)} IMG models written")
+        (tomls / f"{short}.toml").write_text(toml, encoding="utf-8", newline="\n")
+        (standby / f"{short}.yaml").write_text(profile, encoding="utf-8", newline="\n")
+    print(f"{len(files)} {shelf} models written")
 
 
 
@@ -135,14 +157,22 @@ def fetch(url: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--list", type=Path, metavar="FILE", help="JSON file of the model list: chat models (TXT, Vision) or image models (IMG)")
-    path = parser.parse_args().list
+    parser.add_argument("--videos", metavar="FILE", nargs="?", const="", help="refresh only the video models (VID), from FILE if given")
+    args = parser.parse_args()
+    if args.videos is not None:
+        write_shelf(Path(args.videos).read_text(encoding="utf-8") if args.videos else fetch(VIDEOS_URL), "VID", render_video)
+        return
+    path = args.list
     if path:
         text = path.read_text(encoding="utf-8")
         data = json.loads(text)["data"]
-        (write_chat if any(is_chat(m) for m in data) else write_images)(text)
+        if any(is_chat(m) for m in data):
+            write_chat(text)
+        else:
+            write_shelf(text, "IMG", render)
         return
     write_chat(fetch(MODELS_URL))
-    write_images(fetch(URL))
+    write_shelf(fetch(URL), "IMG", render)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,35 @@
+id = "hailuo-2.3"
+label = "MiniMax: Hailuo 2.3"
+category = "VID"
+platform = "openrouter"
+endpoint = "minimax/hailuo-2.3"
+description = "Hailuo 2.3 is a video generation model from MiniMax. It accepts text prompts and reference images as input and generates video output, supporting both text-to-video and image-to-video workflows. It is..."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "1080p", label = "1080p" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+]
+
+[params.size]
+label = "Size"
+type = "select"
+options = [
+  { value = "1920x1080", label = "1920x1080" },
+]
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 6, label = "6" },
+  { value = 10, label = "10" },
+]

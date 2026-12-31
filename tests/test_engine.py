@@ -358,3 +358,38 @@ class TestImports:
         assert OutputFile is not None
         assert ProgressEvent is not None
         assert EngineError is not None
+
+
+def _video_client(state):
+    client = MagicMock()
+    client.with_options.return_value = client
+    client.post.return_value = {"id": "j1"}
+    client.get.side_effect = [{"status": "in_progress"}, state, MagicMock(content=b"mp4")]
+    return client
+
+
+class TestVideo:
+    @pytest.mark.parametrize("concurrency", [1, 2])
+    def test_video_is_submitted_polled_and_saved(self, tmp_path, concurrency):
+        client = _video_client({"status": "completed"})
+        profile = {"endpoint": "a/b", "media_type": "video", "max_references": 1, "concurrency": concurrency,
+                   "parameters": {"duration": 5, "resolution": ""}}
+        item = InputFile(path=Path("s.md"), prompt="fox", reference_urls=["u1", "u2"])
+        with patch("openai.OpenAI", return_value=client), patch("time.sleep"):
+            [result] = Engine(profile, tmp_path, api_key="k").run([item])
+        assert result.status == "ok"
+        assert result.path.read_bytes() == b"mp4"
+        assert client.post.call_args.kwargs["body"] == {
+            "model": "a/b",
+            "prompt": "fox",
+            "duration": 5,
+            "frame_images": [{"type": "image_url", "image_url": {"url": "u1"}, "frame_type": "first_frame"}],
+        }
+
+    def test_failed_job_is_an_error_result(self, tmp_path):
+        client = _video_client({"status": "failed", "error": "blocked"})
+        profile = {"endpoint": "a/b", "media_type": "video"}
+        with patch("openai.OpenAI", return_value=client), patch("time.sleep"):
+            [result] = Engine(profile, tmp_path, api_key="k").run([InputFile(path=Path("s.md"), prompt="fox")])
+        assert result.status == "error"
+        assert "blocked" in result.error_msg

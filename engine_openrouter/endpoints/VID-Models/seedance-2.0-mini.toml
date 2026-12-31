@@ -1,0 +1,64 @@
+id = "seedance-2.0-mini"
+label = "ByteDance: Seedance 2.0 Mini"
+category = "VID"
+platform = "openrouter"
+endpoint = "bytedance/seedance-2.0-mini"
+description = "Seedance 2.0 Mini is a video generation model from ByteDance. It supports text-to-video, image-to-video with first and last frame control, and multimodal reference-to-video with image, video, and audio inputs. It..."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "9:16", label = "9:16" },
+  { value = "4:3", label = "4:3" },
+  { value = "16:9", label = "16:9" },
+  { value = "21:9", label = "21:9" },
+  { value = "9:21", label = "9:21" },
+]
+
+[params.size]
+label = "Size"
+type = "select"
+options = [
+  { value = "480x480", label = "480x480" },
+  { value = "480x640", label = "480x640" },
+  { value = "480x854", label = "480x854" },
+  { value = "640x480", label = "640x480" },
+  { value = "854x480", label = "854x480" },
+  { value = "1120x480", label = "1120x480" },
+  { value = "720x720", label = "720x720" },
+  { value = "720x960", label = "720x960" },
+  { value = "720x1280", label = "720x1280" },
+  { value = "720x1680", label = "720x1680" },
+  { value = "960x720", label = "960x720" },
+  { value = "1280x720", label = "1280x720" },
+  { value = "1680x720", label = "1680x720" },
+]
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 4, label = "4" },
+  { value = 5, label = "5" },
+  { value = 6, label = "6" },
+  { value = 7, label = "7" },
+  { value = 8, label = "8" },
+  { value = 9, label = "9" },
+  { value = 10, label = "10" },
+  { value = 11, label = "11" },
+  { value = 12, label = "12" },
+  { value = 13, label = "13" },
+  { value = 14, label = "14" },
+  { value = 15, label = "15" },
+]

@@ -1,0 +1,23 @@
+id = "avatar-iv"
+label = "HeyGen: Avatar IV"
+category = "VID"
+platform = "openrouter"
+endpoint = "heygen/avatar-iv"
+description = "HeyGen: Avatar IV is an image-to-video model that animates a single photo into an expressive, lip-synced talking-head video. Rather than only matching mouth shapes to words, it interprets the vocal..."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+]

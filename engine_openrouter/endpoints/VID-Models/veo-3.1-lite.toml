@@ -1,0 +1,41 @@
+id = "veo-3.1-lite"
+label = "Google: Veo 3.1 Lite"
+category = "VID"
+platform = "openrouter"
+endpoint = "google/veo-3.1-lite"
+description = "Google's most cost-effective video generation model, designed for high-volume applications and rapid iteration. Veo 3.1 Lite generates 720p and 1080p video from text or image prompts with native synchronized audio..."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+
+[params.size]
+label = "Size"
+type = "select"
+options = [
+  { value = "1280x720", label = "1280x720" },
+  { value = "720x1280", label = "720x1280" },
+  { value = "1920x1080", label = "1920x1080" },
+  { value = "1080x1920", label = "1080x1920" },
+]
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 8, label = "8" },
+  { value = 4, label = "4" },
+  { value = 6, label = "6" },
+]

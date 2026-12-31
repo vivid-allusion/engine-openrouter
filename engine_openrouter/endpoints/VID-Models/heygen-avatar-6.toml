@@ -1,0 +1,14 @@
+id = "heygen-avatar-6"
+label = "HeyGen: Avatar 6"
+category = "VID"
+platform = "openrouter"
+endpoint = "heygen/heygen-avatar-6"
+description = "HeyGen: Avatar 6 is HeyGen's avatar video model for turning a single photo, a short reference video, or both into an expressive, lip-synced talking video driven by a supplied audio..."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "1080p", label = "1080p" },
+  { value = "2K", label = "2K" },
+]

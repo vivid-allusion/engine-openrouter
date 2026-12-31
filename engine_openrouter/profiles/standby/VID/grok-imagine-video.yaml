@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: video
+endpoint: "x-ai/grok-imagine-video"
+description: "SpaceXSI: Grok Imagine Video"
+parameters: {}
+max_references: 1
+prompt_prefix: ""
+prompt_suffix: ""

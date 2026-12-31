@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: video
+endpoint: "tbc/mischief-1"
+description: "TBC: mischief 1"
+parameters: {}
+max_references: 1
+prompt_prefix: ""
+prompt_suffix: ""

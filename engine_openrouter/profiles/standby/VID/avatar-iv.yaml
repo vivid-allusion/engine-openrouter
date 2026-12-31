@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: video
+endpoint: "heygen/avatar-iv"
+description: "HeyGen: Avatar IV"
+parameters: {}
+max_references: 0
+prompt_prefix: ""
+prompt_suffix: ""

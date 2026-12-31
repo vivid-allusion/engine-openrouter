@@ -1,0 +1,44 @@
+id = "gen-4.5"
+label = "Runway: Gen-4.5"
+category = "VID"
+platform = "openrouter"
+endpoint = "runway/gen-4.5"
+description = "Runway Gen-4.5 is a video generation model from Runway for text-to-video and image-to-video workflows. It is designed for cinematic scene creation with strong motion quality, visual fidelity, and prompt adherence...."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+
+[params.size]
+label = "Size"
+type = "select"
+options = [
+  { value = "1280x720", label = "1280x720" },
+  { value = "720x1280", label = "720x1280" },
+]
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 2, label = "2" },
+  { value = 3, label = "3" },
+  { value = 4, label = "4" },
+  { value = 5, label = "5" },
+  { value = 6, label = "6" },
+  { value = 7, label = "7" },
+  { value = 8, label = "8" },
+  { value = 9, label = "9" },
+  { value = 10, label = "10" },
+]

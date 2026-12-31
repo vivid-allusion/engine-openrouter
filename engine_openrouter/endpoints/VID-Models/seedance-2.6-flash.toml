@@ -1,0 +1,78 @@
+id = "seedance-2.6-flash"
+label = "ByteDance: Seedance 2.6 Flash"
+category = "VID"
+platform = "openrouter"
+endpoint = "bytedance/seedance-2.6-flash"
+description = "Seedance 2.6 Flash is the faster, lower-cost tier of ByteDance's Seedance 2.6 video generation model, creating 4 to 30 second clips at 720p or 1080p with optional synchronized audio. It..."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "4:3", label = "4:3" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "9:16", label = "9:16" },
+  { value = "21:9", label = "21:9" },
+]
+
+[params.size]
+label = "Size"
+type = "select"
+options = [
+  { value = "1280x720", label = "1280x720" },
+  { value = "1112x834", label = "1112x834" },
+  { value = "960x960", label = "960x960" },
+  { value = "834x1112", label = "834x1112" },
+  { value = "720x1280", label = "720x1280" },
+  { value = "1470x630", label = "1470x630" },
+  { value = "1920x1080", label = "1920x1080" },
+  { value = "1440x1080", label = "1440x1080" },
+  { value = "1080x1080", label = "1080x1080" },
+  { value = "1080x1440", label = "1080x1440" },
+  { value = "1080x1920", label = "1080x1920" },
+  { value = "2520x1080", label = "2520x1080" },
+]
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = -1, label = "-1" },
+  { value = 4, label = "4" },
+  { value = 5, label = "5" },
+  { value = 6, label = "6" },
+  { value = 7, label = "7" },
+  { value = 8, label = "8" },
+  { value = 9, label = "9" },
+  { value = 10, label = "10" },
+  { value = 11, label = "11" },
+  { value = 12, label = "12" },
+  { value = 13, label = "13" },
+  { value = 14, label = "14" },
+  { value = 15, label = "15" },
+  { value = 16, label = "16" },
+  { value = 17, label = "17" },
+  { value = 18, label = "18" },
+  { value = 19, label = "19" },
+  { value = 20, label = "20" },
+  { value = 21, label = "21" },
+  { value = 22, label = "22" },
+  { value = 23, label = "23" },
+  { value = 24, label = "24" },
+  { value = 25, label = "25" },
+  { value = 26, label = "26" },
+  { value = 27, label = "27" },
+  { value = 28, label = "28" },
+  { value = 29, label = "29" },
+  { value = 30, label = "30" },
+]

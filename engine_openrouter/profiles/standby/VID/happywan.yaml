@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: video
+endpoint: "alibaba/happywan"
+description: "Alibaba: HappyWan"
+parameters: {}
+max_references: 1
+prompt_prefix: ""
+prompt_suffix: ""

@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: video
+endpoint: "heygen/heygen-video-1"
+description: "HeyGen: HeyGen Video"
+parameters: {}
+max_references: 1
+prompt_prefix: ""
+prompt_suffix: ""

@@ -1,0 +1,8 @@
+platform: openrouter
+media_type: video
+endpoint: "google/gemini-omni-1.2-flash"
+description: "Google: Gemini Omni 1.2 Flash"
+parameters: {}
+max_references: 1
+prompt_prefix: ""
+prompt_suffix: ""

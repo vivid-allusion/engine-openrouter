@@ -59,7 +59,7 @@ engine-openrouter/
 ├── requirements.txt   ← openai>=1.0
 ├── endpoints/
 │   ├── IMG-Models/    ← 67 image models (written by scripts/refresh_models.py)
-│   ├── VID-Models/    ← .gitkeep (OpenRouter is text/vision only)
+│   ├── VID-Models/    ← 37 video models (written by scripts/refresh_models.py --videos)
 │   ├── TXT-Models/    ← 369 chat models (written by scripts/refresh_models.py)
 │   └── Vision-Models/ ← 247 vision models (written by scripts/refresh_models.py)
 └── tests/
